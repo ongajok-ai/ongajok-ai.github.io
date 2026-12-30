@@ -7,6 +7,7 @@ category: trends
 topic: AI 소식
 cover: /assets/images/google-gemini-code.jpg
 image: /assets/images/google-gemini-code-share.jpg
+video: "Nkg-QwaYcps"
 minutes: 3
 sources:
   - text: Google, Unauthorized exfiltration from a testing environment, 2026.12.29
