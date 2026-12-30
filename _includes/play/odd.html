@@ -1,0 +1,4 @@
+{%- comment -%} 이상한 문제 찾기 {%- endcomment -%}
+<section class="play odd" aria-label="함정 문제 세 개를 찾아라"><h3><span>직접 해 보기</span>함정 문제 세 개를 찾아라!</h3><p class="hint">문제 자체가 이상한 것을 눌러 봐. 이런 문제에는 AI가 지어낸 답을 할 수도 있어.</p>
+<ul>{% for q in site.data.play.odd %}<li{% if q.odd %} data-odd{% endif %}><button type="button">{{ q.ask }}</button><p>{{ q.why }}</p></li>{% endfor %}</ul>
+<p class="say jsonly" role="status">찾은 함정 0개</p></section>

@@ -1,0 +1,7 @@
+{%- comment -%} 척척이와 겨루는 한 라운드. key: _data/play.yml의 duel {%- endcomment -%}
+{%- assign d = site.data.play.duel[include.key] -%}
+<section class="play duel" data-key="{{ include.key }}" data-scores="{{ d.scores | jsonify }}" data-right="{{ d.right }}" data-good="{{ d.good | escape }}" data-bad="{{ d.bad | escape }}" data-same="{{ d.same | escape }}" aria-label="{{ d.said }} 다음 말 고르기">
+<p class="slips line"><span class="slip">{{ d.said }}</span> <span class="slip hole">?</span></p>
+{% if d.ask %}<p class="hint">{{ d.ask }}</p>{% endif %}
+<ul class="bars picks">{% for w in d.words %}<li style="--v:{{ d.scores[forloop.index0] }}"><button type="button"><span>{{ w }}</span><i></i><b>{{ d.scores[forloop.index0] }}</b></button></li>{% endfor %}</ul>
+<p class="say" role="status">{{ d.good }}</p></section>

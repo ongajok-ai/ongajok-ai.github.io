@@ -1,0 +1,7 @@
+{%- comment -%} 상황을 더하면 답이 좁혀지는 놀이 {%- endcomment -%}
+{%- assign d = site.data.play.dinner -%}
+<section class="play dinner" aria-label="우리 집 상황을 더해 보세요"><h3><span>직접 해 보기</span>우리 집 상황을 더해 보세요</h3>
+<fieldset class="chips jsonly"><legend class="sr">덧붙일 상황</legend>{% for w in d.wants %}<label><input type="checkbox" value="{{ w.key }}" data-say="{{ w.say }}"><span>{{ w.name }}</span></label>{% endfor %}</fieldset>
+<p class="asked"><span class="sr">AI에게 하는 말. </span>저녁 메뉴 추천해 줘.<span class="more"></span></p>
+<ul class="menus">{% for m in d.menus %}<li data-fits="{{ m.fits }}">{% capture art %}art/play/{{ m.art }}.svg{% endcapture %}{% include {{ art }} %}<b>{{ m.name }}</b><small>{{ m.tip }}</small></li>{% endfor %}</ul>
+<p class="say" role="status">여덟 가지가 모두 답이 될 수 있어요. 우리 집에 맞는지는 아직 몰라요.</p></section>

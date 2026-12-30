@@ -1,0 +1,8 @@
+{%- comment -%} 한 조각씩 골라 문장을 잇는 놀이. key: _data/play.yml의 chain {%- endcomment -%}
+{%- assign d = site.data.play.chain[include.key] -%}
+<section class="play chain jsonly" data-next="{{ d.next | jsonify | escape }}" data-start="{{ d.start }}" data-again="{{ d.again | escape }}" aria-label="{{ d.title }}"><h3><span>직접 해 보기</span>{{ d.title }}</h3>
+<p class="slips line"></p><p class="hint">다음에 붙일 말을 고르거나, 아래 단추로 AI처럼 뽑아 보세요.</p>
+<ul class="bars"></ul>
+<div class="acts"><button type="button" class="cta one">AI처럼 하나 뽑기</button><button type="button" class="cta light all">끝까지 이어 쓰기</button></div>
+<p class="say" role="status"></p>
+<div class="made" hidden><h4>지금까지 쓴 문장</h4><ol></ol></div></section>

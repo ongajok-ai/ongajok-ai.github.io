@@ -1,0 +1,7 @@
+{%- comment -%} 맞혀 보고 조금 고치는 연습 {%- endcomment -%}
+{%- assign d = site.data.play.practice -%}
+<section class="play practice" data-scores="{{ d.scores | jsonify }}" aria-label="AI를 연습시켜 보세요"><h3><span>직접 해 보기</span>AI를 연습시켜 보세요</h3>
+<div class="book"><p><b>책에 적힌 문장</b>소 잃고 외양간 <mark>고친다</mark></p><p><b>AI가 이은 말</b>소 잃고 외양간 <mark class="guess no">칠한다</mark></p></div>
+<ul class="bars">{% for w in d.words %}<li style="--v:{{ d.scores[forloop.index0] }}"{% if forloop.index0 == 1 %} class="top"{% endif %}><span>{{ w }}</span><i></i><b>{{ d.scores[forloop.index0] }}</b></li>{% endfor %}</ul>
+<div class="acts jsonly"><button type="button" class="cta one">책과 비교하고 조금 고치기</button><button type="button" class="restart" hidden>처음부터</button></div>
+<p class="say" role="status">아직 연습하기 전이에요. AI는 엉뚱하게 ‘칠한다’를 골랐어요.</p></section>

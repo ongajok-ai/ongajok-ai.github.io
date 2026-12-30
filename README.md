@@ -24,6 +24,7 @@ topic: 가족 약속          # 목록의 작은 분류
 | `show_cover: false` | 글 안에서는 표지를 숨김(목록에는 나옴) |
 | `video: "영상ID"` | 표지에 재생 단추가 생김. 꼭 따옴표로 감싼다 |
 | `shorts: true` | `video`가 세로 영상(쇼츠)이면 넣는다. 재생 칸이 세로가 됨 |
+| `play: true` | 직접 해 보는 놀이를 쓰는 글. 아래 표 참고 |
 | `minutes: 3` | "3분이면 읽어요" |
 | `steps: true` | `##` 제목 앞에 01, 02 번호를 붙임 |
 | `title_parts: [앞말, 붙여 둘 말]` | 제목 줄이 바뀔 때 떨어지면 안 되는 묶음 |
@@ -52,6 +53,25 @@ topic: 가족 약속          # 목록의 작은 분류
 - `mood`: smile(기본), happy, ask, look, wink
 - `right=true`: 말풍선을 오른쪽에 둔다
 - `text` 안에 큰따옴표가 필요하면 바깥을 작은따옴표로 감싼다.
+
+### 직접 해 보는 놀이와 단계별 그림
+
+front matter에 `play: true`를 써야 `play.css`와 `play.js`가 함께 나온다. 놀이의 문장과 점수는 `_data/play.yml`에 있다. 점수는 설명하려고 정한 숫자이므로 글에서 실제 측정값처럼 쓰지 않는다.
+
+| 부르는 법 | 하는 일 |
+|---|---|
+| `{% include play/next.html said="앞말 \| 앞말" word="다음 말" note="설명" %}` | 앞말 → AI → 다음 말 그림. `box="척척이"`로 상자 이름을 바꾼다 |
+| `{% include play/loop.html said="앞말" words="말:점수 \| 말:점수" note="설명" %}` | 점수 매기기 → 고르기 → 붙이기 그림 |
+| `{% include play/learn.html note="설명" %}` | AI가 배우는 두 단계 그림 |
+| `{% include play/context.html key="cha" %}` | 앞말을 바꾸면 점수가 달라지는 놀이(`cha`, `lunch`) |
+| `{% include play/chain.html key="dinner" %}` | 한 조각씩 골라 문장을 잇는 놀이(`dinner`, `rain`) |
+| `{% include play/practice.html %}` | 책과 비교해 조금씩 고치는 연습 |
+| `{% include play/dinner.html %}` | 상황을 더해 저녁 메뉴를 좁히는 놀이 |
+| `{% include play/duel.html key="r1" %}`, `play/score.html` | 척척이와 대결(`r1`~`r3`)과 점수판 |
+| `{% include play/odd.html %}` | 이상한 문제 찾기 |
+| `{% include play/animals.html %}`, `play/snow.html` | 목소리가 나오는 유아 놀이. 소리는 `assets/audio/next-word/` |
+
+같은 놀이를 한 글에서 두 번 부를 때는 `key`가 달라야 한다.
 
 방 이름과 빈 화면 문구는 `_data/rooms.yml`에 있다.
 

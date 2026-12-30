@@ -1,0 +1,9 @@
+{%- comment -%} 앞말을 바꾸면 점수가 달라지는 놀이. key: _data/play.yml의 context {%- endcomment -%}
+{%- assign d = site.data.play.context[include.key] -%}{%- assign first = d.picks[0] -%}
+<section class="play context" data-words="{{ d.words | jsonify | escape }}" aria-label="{{ d.title }}"><h3><span>직접 해 보기</span>{{ d.title }}</h3>
+<fieldset class="chips jsonly"><legend class="sr">앞에 나온 말 고르기</legend>
+{%- for p in d.picks -%}<label><input type="radio" name="context-{{ include.key }}" data-label="{{ p.label | escape }}" data-scores="{{ p.scores | jsonify }}" data-note="{{ p.note | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ p.name | default: p.label }}</span></label>{%- endfor -%}
+</fieldset>
+<p class="slips line"><span class="slip lead"{% if first.label == "" %} hidden{% endif %}>{{ first.label }}</span> <span class="slip">{{ d.tail }}</span> <span class="slip hole">?</span></p>
+<ul class="bars">{% for w in d.words %}<li style="--v:{{ first.scores[forloop.index0] }}"{% if first.scores[forloop.index0] > 45 %} class="top"{% endif %}><span>{{ w }}</span><i></i><b>{{ first.scores[forloop.index0] }}</b></li>{% endfor %}</ul>
+<p class="say" role="status">{{ first.note }}</p></section>

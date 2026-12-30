@@ -1,0 +1,166 @@
+/* 글 안에서 직접 해 보는 놀이와 단계별 그림. 앞에 나온 말은 하늘색, 새로 붙는 말은 노란색, 점수는 주황색으로 끝까지 같게 쓴다. */
+.fig,.play{margin:28px 0 32px;--said:#cdeaf6;--new:#ffd978;--score:#ff8a3d}
+.fig figcaption{font-size:16px;line-height:1.6;color:var(--muted);margin-top:14px;text-wrap:pretty}
+.slips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.slip{display:inline-block;background:var(--said);border:2px solid var(--ink);border-radius:8px;padding:5px 12px;font:400 20px/1.3 var(--display);letter-spacing:-.01em}
+.slip[hidden]{display:none}
+.slip.new{background:var(--new)}
+.slip.hole:not(.new){background:var(--paper);border-style:dashed;min-width:64px;text-align:center}
+.slip.ring{outline:3px solid var(--score);outline-offset:4px;font-size:23px}
+/* 큰 상자 */
+.flow{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px;background:var(--milk);border-radius:12px;padding:26px 24px}
+.flow>.arrow{width:30px;height:30px;stroke-width:2.4}
+.part>b{display:block;font-size:15px;font-weight:750;color:var(--muted);margin-bottom:9px}
+.part:last-child{justify-self:start}
+.hut{width:138px}
+.hut>div{border:2.8px solid var(--ink);border-top:0;background:#b6eadd;border-radius:0 0 8px 8px;padding:8px 0 10px;text-align:center;margin:0 9px}
+.hut img{width:68px;margin:auto}
+.hut b{font:400 22px/1.2 var(--display);color:var(--ink);margin:4px 0 0}
+.hutroof{width:100%;height:42px}
+/* 상자 속 단계 */
+.fig ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:n;gap:12px}
+.fig.learn ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fig ol>li{background:var(--milk);border-radius:12px;padding:16px 16px 18px;counter-increment:n;line-height:1.5;display:flex;flex-direction:column;margin:0;list-style:none}
+.fig ol>li>b{font:400 22px/1.25 var(--display)}
+.fig ol>li>b:before{content:counter(n);display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;margin-right:8px}
+.fig .art{min-height:118px;display:flex;align-items:center;justify-content:center;align-content:center;margin:10px 0}
+.fig .art>svg{width:100%;max-width:250px}
+.fig ol p{font-size:16px;line-height:1.55}
+.back2{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 16px;border:2px dashed var(--ink);border-radius:12px;font-size:17px!important;line-height:1.5!important;font-weight:700}
+.back2 svg{width:30px}
+/* 점수 막대 */
+.play .bars,.fig .bars{list-style:none;padding:0;width:100%}
+.play .bars li,.fig .bars li{margin:0;list-style:none}
+.bars li,.bars button{display:grid;grid-template-columns:var(--name,6.2em) 1fr 2em;align-items:center;gap:12px;width:100%;font-size:18px;line-height:1.35;min-height:44px}
+.bars li:has(>button){display:block}
+.bars span{font-weight:700}
+.bars i{height:20px;border-radius:5px;background:#eee5d2;position:relative;overflow:hidden}
+.bars i:before{content:"";position:absolute;inset:0;border-radius:5px;background:#ffc9a3;transform-origin:0 50%;transform:translateX(calc(var(--v)*1% - 100%));transition:transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.bars .top i:before{background:var(--score)}
+.bars b{font:400 21px/1 var(--display);text-align:right}
+.bars.small li{grid-template-columns:auto 1fr auto;font-size:15px;min-height:31px;gap:7px}
+.bars.small span{width:3.9em}.bars.small i{height:13px}.bars.small b{font-size:16px;width:1.2em}
+.bars button{border:2px solid var(--ink);border-radius:9px;background:var(--paper);padding:8px 14px;margin:8px 0;min-height:52px;transition:background .15s}
+.bars button:not(:disabled,[aria-disabled]):hover{background:#fff0c2}
+.bars button:is(:disabled,[aria-disabled]){cursor:default}
+/* 직접 해 보기 상자 */
+.play{background:var(--milk);border:2.8px solid var(--ink);border-radius:14px;padding:24px 26px 22px}
+.play h3{font-size:27px;line-height:1.25;margin-bottom:16px}
+.play h3 span{display:table;background:var(--accent,var(--orange));border:2px solid;border-radius:7px;font-size:17px;padding:4px 11px;margin:-41px 0 12px;transform:rotate(-1.5deg)}
+.play h4{font:400 21px/1.3 var(--display);margin-bottom:4px}
+.play .line{min-height:44px;margin:0 0 14px}
+.play .hint{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.play .say{font-size:18px;line-height:1.6;font-weight:700;margin-top:14px;min-height:1.7em}
+.play .say:empty{min-height:0;margin:0}
+.chips{border:0;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:9px}
+html:not(.js) .chips,.js .nojs{display:none}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:7px 15px;border:2px solid var(--ink);border-radius:23px;background:var(--paper);font-size:17px;font-weight:700;line-height:1.35}
+.chips label:hover span{background:#fff0c2}
+.chips input:checked+span{background:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:4px solid #075dc0;outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.acts .cta{font-size:20px;min-height:50px;padding:9px 20px}
+.acts .cta[hidden],.play [hidden]{display:none}
+.cta.light{background:var(--paper);color:var(--ink);border:2px solid}
+.acts .cta[aria-disabled=true]{opacity:.45;cursor:default}
+.chain .line .new:last-child{animation:stick .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stick{from{transform:translateY(-16px) rotate(5deg);opacity:0}}
+.made{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+.made ol{padding-left:1.4em}.play .made li{font-size:18px;line-height:1.6;margin:2px 0;list-style:decimal}
+/* 연습 */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.book p{background:var(--paper);border:2px solid var(--ink);border-radius:9px;padding:12px 15px;font:400 21px/1.45 var(--display)}
+.book b{display:block;font:700 15px/1.5 "Pretendard Variable","Apple SD Gothic Neo",sans-serif;color:var(--muted)}
+.book mark{background:var(--new);color:inherit;border-radius:5px;padding:1px 6px}
+.book .guess{background:#a9e5da}.book .guess.no{background:#ffc3b0;text-decoration:line-through;text-decoration-thickness:2px}
+/* 저녁 메뉴 */
+.play .asked{background:var(--said);border-radius:16px 16px 16px 3px;padding:12px 18px;font-size:18px;line-height:1.6;font-weight:700;margin-bottom:16px}
+.play .menus{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.play .menus li{margin:0;list-style:none;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px 6px 11px;text-align:center;font-size:17px;line-height:1.35;transition:opacity .3s,transform .3s}
+.menus svg{width:min(88%,104px);margin:0 auto 5px;stroke-width:2.4}
+.menus b{display:block;font:400 19px/1.25 var(--display)}
+.menus small{font-size:14px;color:var(--muted)}
+.menus .out{opacity:.24;transform:scale(.93)}
+/* 척척이와 대결 */
+.play.duel{padding-top:22px}
+.duel .bars{--name:minmax(0,1.5fr)}
+.js .duel:not(.done) .bars button{grid-template-columns:1fr}
+.js .duel:not(.done) :is(.bars i,.bars b,.say){display:none}
+.duel .bars button{position:relative}
+.duel .mine{background:#fff0ad}
+.duel :is(.mine,.ai):after{position:absolute;right:12px;top:-13px;font:400 15px/1 var(--display);background:var(--ink);color:#fff;border-radius:6px;padding:4px 8px}
+.duel .mine:after{content:"나"}.duel .ai:after{content:"척척이";background:#17695f}.duel .mine.ai:after{content:"나, 척척이"}
+.duel.done .bars li{margin-top:16px}
+.tally{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 18px;background:#fff0ad;border:2.8px solid var(--ink);border-radius:14px;padding:16px 22px;margin:30px 0}
+.tally div{display:flex;align-items:center;gap:12px;font:400 23px/1 var(--display)}
+.tally div:nth-of-type(2){justify-content:flex-end}
+.tally span{white-space:nowrap}.tally img{width:60px}.tally b{font-size:44px;font-weight:400}
+.tally p{font-size:18px;line-height:1.45;font-weight:700;text-align:center;max-width:13em}
+.tally .restart{grid-column:1/-1;justify-self:center}
+.odd ul{list-style:none;padding:0}
+.play.odd li{margin:0 0 10px;list-style:none;border:2px solid var(--ink);border-radius:10px;background:var(--paper);overflow:hidden}
+.odd li button{width:100%;padding:13px 16px;font-weight:750;min-height:52px;line-height:1.45}
+.odd li button:focus-visible{outline-offset:-5px;box-shadow:none}
+.play.odd li p{font-size:17px;line-height:1.55;padding:0 16px 13px}
+.js .odd li:not(.open) p{display:none}
+.odd li:not(.open) button:hover{background:#fff0c2}
+.js .odd .open{background:#d8f4ee}.js .odd .open[data-odd]{background:#ffd9c4}
+.odd .open button{cursor:default}
+.js .odd .open p:before{content:"괜찮은 문제";font:400 18px/1.5 var(--display);color:#17695f;margin-right:8px}
+.js .odd .open[data-odd] p:before{content:"함정!";color:#a03512}
+/* 유아 놀이 */
+.play.animals,.play.snow{padding:0 0 20px;overflow:hidden;background:var(--paper)}
+.stage{background:var(--wall);display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:30px 9% 0;border-bottom:2.8px solid;position:relative;isolation:isolate}
+.stage:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:#c1e6ac;z-index:-1}
+.stage span{padding:0 8% 10%}
+.stage svg{width:100%}
+.play .big{font:400 32px/1.3 var(--display);text-align:center;padding:20px 18px 0;text-wrap:balance}
+.hear{display:flex;align-items:center;gap:9px;margin:8px auto 0;min-height:48px;padding:6px 16px;font-weight:750;font-size:18px}
+.hear svg{width:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 22px 0}
+.two button{border:2.8px solid var(--ink);border-radius:14px;background:var(--milk);min-height:76px;padding:10px;font:400 30px/1.25 var(--display);text-align:center;transition:background .15s,transform .15s}
+.two button:hover{background:#fff0ad}.two button:active{transform:scale(.97)}
+.two .picked{background:#ffd9c4}.two .picked[data-right]{background:var(--mint)}
+.play:is(.animals,.snow) .say{text-align:center;padding:0 20px;min-height:1.7em;font-size:21px}
+.won .crawl{animation:crawl 2.4s ease-in-out}
+.won .nod{animation:nod .5s ease-in-out 3;transform-origin:50% 90%}
+.won .hop{animation:hop .55s ease-out 3}
+@keyframes crawl{0%{transform:translateX(-70%)}20%{transform:translateX(-52%) rotate(-2deg)}40%{transform:translateX(-35%) rotate(2deg)}60%{transform:translateX(-20%) rotate(-2deg)}80%{transform:translateX(-8%) rotate(2deg)}}
+@keyframes nod{50%{transform:rotate(9deg) scale(1.06)}}
+@keyframes hop{45%{transform:translateY(-22%) rotate(-5deg)}}
+.scene svg{width:100%}.scene{border-bottom:2.8px solid;overflow:hidden}
+.scene .sky{fill:#bee8f8;transition:fill .6s}.scene .ground{fill:#a9d995;transition:fill .6s}
+.scene :is(.flakes,.cap){opacity:0;transition:opacity .6s}
+.scene .eyes{transition:opacity .3s}
+.snow[data-mood=flakes] .sky{fill:#6f9fd8}.snow[data-mood=flakes] .ground{fill:#fff}
+.snow[data-mood=flakes] .eyes{opacity:0}.snow[data-mood=flakes] :is(.flakes,.cap){opacity:1}
+.blink{transform-box:fill-box;transform-origin:50% 62%}
+/* 움직임은 5초 안에 멈춘다 */
+.snow[data-mood=eyes] .blink{animation:blink 2.4s 2}
+@keyframes blink{0%,38%,48%,56%,66%,to{transform:none}43%,61%{transform:scaleY(.08)}}
+.flake{transform:translateY(calc(40px + var(--d)*62px))}
+.snow[data-mood=flakes] .flake{animation:fall calc(1.8s + var(--d)*.8s) ease-out}
+@keyframes fall{from{transform:translateY(-40px) rotate(-120deg)}}
+.story button{font-size:23px}.story button[aria-pressed=true]{background:#ffe698}
+.snow .talk{margin:18px 24px 0}.snow .talk p{font:400 27px/1.3 var(--display)}
+@media(max-width:740px){
+.fig,.play{margin:24px 0 28px}
+.flow{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 16px;gap:10px}
+.flow .slips{justify-content:center}.flow>.arrow{transform:rotate(90deg);width:26px;height:26px}
+.part:last-child{justify-self:center}.hut{width:128px}
+.fig ol,.fig.learn ol{grid-template-columns:1fr}
+.fig .art{min-height:0;margin:14px 0}.fig .bars.small li{font-size:17px;min-height:34px}.fig .art>svg{max-width:230px}
+.play{padding:22px 16px 18px}.play h3{font-size:24px}.play h3 span{margin-top:-38px}
+.bars li,.bars button{gap:9px;font-size:17px;--name:5.4em}
+.duel .bars{--name:minmax(0,1.9fr)}.duel .bars button{--name:minmax(0,1.9fr);padding:8px 11px}
+.play .say{font-size:17px;min-height:3.2em}
+.book{grid-template-columns:1fr}
+.play .menus{grid-template-columns:repeat(2,minmax(0,1fr))}
+.acts .cta{width:100%}.acts .restart{margin:auto}
+.tally{grid-template-columns:1fr 1fr;padding:14px 16px}.tally p{grid-row:2;grid-column:1/-1;max-width:none}.tally img{width:48px}.tally .restart{grid-row:3}
+.play .big{font-size:27px}.two{padding:10px 14px 0;gap:9px}.two button{font-size:26px;min-height:70px}
+.story{grid-template-columns:1fr}.story button{font-size:21px;min-height:58px}
+.snow .talk{margin:16px 16px 0}
+}

@@ -7,20 +7,17 @@ topic: 5세~초2
 cover: /assets/images/next-word-kids.jpg
 image: /assets/images/next-word-kids-share.jpg
 video: "qFvvWwYkQa8"
-minutes: 2
+minutes: 3
+play: true
 ---
 
 {% include talk.html who="다정이" text="내가 먼저 말하면, 다음 말을 크게 말해 줘!" %}
 
 ## 같이 맞혀 봐요
 
-토끼는 깡충깡충, 거북이는?
+누르면 목소리가 나와요.
 
-{% include answer.html text="엉금엉금!" %}
-
-강아지는 멍멍, 고양이는?
-
-{% include answer.html text="야옹!" %}
+{% include play/animals.html %}
 
 ## 어떤 눈일까?
 
@@ -28,9 +25,13 @@ minutes: 2
 
 {% include talk.html who="척척이" mood="happy" right=true text="깜빡깜빡!" %}
 
-궁금이는 하늘에서 내리는 눈을 말한 거였어요. 그래서 이야기를 더 들려줬어요. "추운 겨울이에요. 하늘에서 하얀 눈이…"
+궁금이는 하늘에서 내리는 눈을 말한 거였어요. 이야기를 더 들려주면 어떻게 될까요? 아래 두 단추를 차례로 눌러 봐요.
 
-{% include answer.html text="펑펑! 이야기를 더 들려주니까 척척이도 맞혔어요." %}
+{% include play/snow.html %}
+
+## 척척이는 어떻게 알까?
+
+{% include play/next.html said="소는 음매, | 오리는" word="꽥꽥!" box="척척이" note="앞에 나온 말을 보고 다음 말을 맞혀요." %}
 
 척척이 같은 AI도 말을 아주 많이 보고 다음 말 맞히기를 연습했어요. 그래도 헷갈릴 때가 있어요. 그럴 땐 이야기를 더 들려주고, 같이 확인하면 돼요.
 

@@ -1,0 +1,9 @@
+{%- comment -%} 그림을 보고 다음 말 고르기. 유아용이라 목소리가 함께 나온다 {%- endcomment -%}
+{%- for q in site.data.play.animals -%}
+{%- capture a -%}art/play/{{ q.a }}.svg{%- endcapture -%}{%- capture b -%}art/play/{{ q.b }}.svg{%- endcapture -%}
+<section class="play animals" data-ok="{{ '/assets/audio/next-word/ok' | relative_url }}{{ forloop.index }}.mp3" data-good="{{ q.good }}" data-bad="{{ q.bad }}" aria-label="{{ q.ask }}">
+<div class="stage" style="--wall:{% cycle '#ffddba', '#fff0ad', '#b6eadd' %}"><span>{% include {{ a }} %}</span><span class="hero {{ q.move }}">{% include {{ b }} %}</span></div>
+<p class="big">{{ q.ask }}</p><button type="button" class="hear jsonly" data-sound="{{ '/assets/audio/next-word/ask' | relative_url }}{{ forloop.index }}.mp3">{% include art/play/speaker.svg %}문제 듣기</button>
+<div class="two">{% if forloop.index == 2 %}<button type="button">{{ q.wrong }}</button><button type="button" data-right>{{ q.right }}</button>{% else %}<button type="button" data-right>{{ q.right }}</button><button type="button">{{ q.wrong }}</button>{% endif %}</div>
+<p class="say" role="status">{{ q.good }}</p></section>
+{%- endfor -%}

@@ -1,0 +1,9 @@
+{%- comment -%} 앞에 나온 말 → AI → 다음 말. said(|로 나눔), word, note {%- endcomment -%}
+{%- assign said = include.said | split: "|" -%}
+<figure class="fig"><div class="flow">
+<div class="part"><b>앞에 나온 말</b><p class="slips">{% for s in said %}<span class="slip">{{ s | strip }}</span> {% endfor %}</p></div>
+{% include art/arrow.svg %}
+<div class="part hut"><svg class="hutroof" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M4 44 100 4 196 44Z" fill="#ff8a3d" vector-effect="non-scaling-stroke"/></svg><div><img src="{{ '/assets/art/friends/cc-smile.svg' | relative_url }}" width="124" height="125" alt=""><b>{{ include.box | default: "AI" }}</b></div></div>
+{% include art/arrow.svg %}
+<div class="part"><b>다음에 올 말</b><p class="slips"><span class="slip new">{{ include.word }}</span></p></div>
+</div><figcaption>{{ include.note }}</figcaption></figure>

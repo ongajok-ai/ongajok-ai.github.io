@@ -2,6 +2,7 @@
 # 사용: bundle exec ruby script/check.rb _site
 require "nokogiri"
 require "uri"
+require "yaml"
 
 root = File.expand_path(ARGV[0] || "_site")
 host = "https://ongajok-ai.github.io"
@@ -67,6 +68,21 @@ noindex = docs.select { |_, doc| doc.at("meta[name=robots][content=noindex]") }.
     errors << "#{file}: 예고 글이 들어감 #{url}. preview: true를 따옴표 없이 쓰세요" if noindex.include?(resolve[url])
   end
 end
+# 직접 해 보는 놀이의 내용: 점수의 합, 끝나는 문장, 비지 않는 메뉴
+play = YAML.load_file(File.join(__dir__, "../_data/play.yml"), aliases: true)
+sums = play["context"].flat_map { |k, d| d["picks"].map { |p| [k, d["words"], p["scores"]] } } +
+       play["duel"].map { |k, d| [k, d["words"], d["scores"]] } + [["practice", *play["practice"].values_at("words", "scores")]]
+sums.each { |k, words, scores| errors << "play.yml #{k}: 점수 개수나 합이 틀림 #{scores}" unless words.size == scores.size && scores.sum == 100 }
+play["chain"].each do |k, d|
+  errors << "play.yml #{k}: 시작 말이 next에 없음" unless d["next"].key?(d["start"])
+  d["next"].each do |from, to|
+    errors << "play.yml #{k}: #{from} 다음 점수의 합이 100이 아님" unless to.values.sum == 100
+    to.each_key { |w| errors << "play.yml #{k}: #{w}에서 문장이 끊김" unless d["next"].key?(w) || w.match?(/[.?!]\z/) }
+  end
+end
+wants = play["dinner"]["wants"].map { |w| w["key"] }
+errors << "play.yml dinner: 상황을 모두 고르면 남는 메뉴가 없음" if play["dinner"]["menus"].none? { |m| (wants - m["fits"].split).empty? }
+
 errors << "robots.txt 없음" unless File.file?(File.join(root, "robots.txt"))
 
 if errors.empty?

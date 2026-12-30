@@ -1,0 +1,8 @@
+{%- comment -%} 상자 속: 점수 매기기 → 하나 고르기 → 뒤에 붙이기 → 다시. words는 "말:점수 | 말:점수", 첫째가 1등 {%- endcomment -%}
+{%- assign words = include.words | split: "|" -%}{%- assign best = words[0] | split: ":" | first | strip -%}
+<figure class="fig loop"><ol>
+<li><b>점수 매기기</b><div class="art"><ul class="bars small">{% for w in words %}{% assign one = w | split: ":" %}<li{% if forloop.first %} class="top"{% endif %} style="--v:{{ one[1] | strip }}"><span>{{ one[0] | strip }}</span><i></i><b>{{ one[1] | strip }}</b></li>{% endfor %}</ul></div><p>다음에 올 만한 말마다 점수를 줘요.</p></li>
+<li><b>하나 고르기</b><div class="art"><span class="slip new ring">{{ best }}</span></div><p>점수가 높을수록 자주 뽑혀요.</p></li>
+<li><b>뒤에 붙이기</b><div class="art slips"><span class="slip">{{ include.said }}</span> <span class="slip new">{{ best }}</span></div><p>지금까지 쓴 글이 한 조각 길어져요.</p></li>
+</ol><p class="back2"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M30 27V15Q30 8 23 8H5M11 2 5 8l6 6"/></svg>길어진 글을 통째로 다시 보고, 다음 조각을 또 골라요.</p>
+<figcaption>{{ include.note }}</figcaption></figure>
