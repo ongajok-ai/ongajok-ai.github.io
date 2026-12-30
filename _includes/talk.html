@@ -1,0 +1,2 @@
+{%- assign friend = site.data.friends[include.who] -%}
+<div class="talk{% if include.right %} right{% endif %}" style="--bubble:{{ friend.bubble }}"><img src="{{ '/assets/art/friends/' | relative_url }}{{ friend.id }}-{{ include.mood | default: 'smile' }}.svg" width="124" height="125" alt=""><p><span class="sr">{{ include.who }}의 말. </span>{{ include.text }}</p></div>

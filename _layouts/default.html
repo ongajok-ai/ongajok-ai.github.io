@@ -1,0 +1,36 @@
+{%- assign room = page.room | default: page.categories[0] -%}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fdf6e6">
+{% if page.noindex or page.preview %}<meta name="robots" content="noindex">
+{% endif %}{% seo %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+{%- assign version = site.time | date: "%s" %}
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ version }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ version }}">
+<script>document.documentElement.className='js'</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ version }}" defer></script>
+</head>
+<body{% if room %} data-room="{{ room }}"{% endif %}>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="bar"><div><a class="logo" href="{{ '/' | relative_url }}" aria-label="온가족 AI 첫 화면">{% include art/logo.svg %}온가족 AI</a>
+<nav aria-label="메인 메뉴">
+{%- for r in site.data.rooms -%}
+<a href="{{ r.key | prepend: '/' | append: '/' | relative_url }}"{% if room == r.key %} aria-current="{% if page.room %}page{% else %}true{% endif %}"{% endif %}>{% if r.key == "trends" %}<span class="long">오늘의 AI&nbsp;</span>{% endif %}{{ r.name }}</a>
+{%- endfor -%}
+<a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>소개</a></nav></div></header>
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
+<footer><div class="bottom"><span>온가족 AI는 캐릭터와 AI 목소리로 만듭니다.</span><div class="channels">
+{% if page.url == "/about/" %}<a class="footlink" href="{{ '/' | relative_url }}">첫 화면으로{% else %}<a class="footlink" href="{{ '/about/' | relative_url }}">온가족 AI 소개{% endif %}{% include art/arrow.svg %}</a>
+<a href="{{ site.youtube }}" target="_blank" rel="noopener">유튜브{% include art/external.svg %}<span class="sr">새 탭</span></a>
+<a href="{{ site.instagram }}" target="_blank" rel="noopener">인스타그램{% include art/external.svg %}<span class="sr">새 탭</span></a>
+</div></div></footer>
+</body>
+</html>

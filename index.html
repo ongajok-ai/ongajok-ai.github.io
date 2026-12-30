@@ -1,0 +1,26 @@
+---
+layout: default
+title: AI랑 같이 사는 집
+description: 부모도 아이도 쉽게 배우는 AI. 들어가고 싶은 방을 골라 보세요.
+---
+<div class="neighborhood">{% include art/landscape.svg %}
+<div class="welcome"><h1>{% include art/rays.svg %}AI랑 <span>같이 사는</span> 집{% include art/rays.svg %}</h1><p>부모도 아이도 쉽게 배우는 AI. <span>들어가고 싶은 방을 골라 보세요.</span></p></div>
+<div class="house"><div class="roof"><div class="wideroof">{% include art/roof-wide.svg %}</div><div class="tinyroof">{% include art/roof-small.svg %}</div></div>
+<div class="rooms">
+{%- for r in site.data.rooms -%}
+{%- capture floor %}art/floor-{{ r.key }}.svg{% endcapture -%}{%- capture scene %}art/room-{{ r.key }}.svg{% endcapture -%}
+<a class="room" href="{{ r.key | prepend: '/' | append: '/' | relative_url }}">{% include {{ floor }} %}<div class="roomart">{% include {{ scene }} %}</div><div class="sign"><div><small>{{ r.place }}</small><b>{{ r.sign }}</b></div><span class="circle">{% include art/arrow.svg %}</span></div></a>
+{%- endfor -%}
+</div>{% include art/base.svg %}</div></div>
+{%- assign live = site.posts | where_exp: "p", "p.preview != true" -%}
+{%- assign soon = site.posts | where_exp: "p", "p.preview == true" | reverse -%}
+{%- if live.size > 0 or soon.size > 0 -%}
+<section class="wrap latest">
+{%- if live.size > 0 -%}<h2>새로 올라온 글</h2>
+<div class="current">{% for post in live limit: 2 %}{% include card.html post=post latest=true %}{% endfor %}</div>{%- endif -%}
+{%- if soon.size > 0 -%}<div class="soon"><h3>다음 글 예고</h3>
+{%- for post in soon limit: 2 -%}{%- assign r = site.data.rooms | where: "key", post.categories[0] | first -%}
+<a data-room="{{ r.key }}" href="{{ post.url | relative_url }}"{% include preview-data.html post=post %}><span>{{ r.name }}</span>{{ post.title | escape }}{% include art/arrow.svg %}</a>
+{%- endfor -%}</div>{%- endif -%}
+</section>
+{%- endif -%}

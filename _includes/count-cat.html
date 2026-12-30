@@ -1,0 +1,8 @@
+{%- assign paws = "맨 왼쪽,왼쪽에서 두 번째,가운데,오른쪽에서 두 번째,맨 오른쪽" | split: "," -%}
+{%- assign lefts = "10.4167,26.25,42.0833,57.9167,73.75" | split: "," -%}
+<div class="counting"><p class="prompt">{{ include.prompt }}</p>
+<div class="puzzle" role="group" aria-label="주황색 고양이의 다리를 하나씩 눌러 세어 봐요" style="view-transition-name:cover-{{ page.slug | slugify }}">{% include art/cat.svg %}
+{%- for paw in paws -%}<button type="button" class="paw jsonly" data-label="{{ paw }}" aria-label="{{ paw }} 다리 세기" style="left:{{ lefts[forloop.index0] }}%"><span></span></button>{%- endfor -%}
+</div>
+<div class="counter jsonly"><span class="countState" role="status">다리를 하나씩 눌러 세어 봐요.</span><button type="button" class="restart" hidden>다시 세기</button></div>
+<div class="talk right reaction" aria-live="polite"><img src="{{ '/assets/art/friends/gg-smile.svg' | relative_url }}" data-surprised="{{ '/assets/art/friends/gg-surprised.svg' | relative_url }}" width="124" height="125" alt=""><p><span class="sr">궁금이의 말. </span><span class="line">어? 뭔가 이상한데?</span></p></div></div>

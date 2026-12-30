@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign room = site.data.rooms | where: "key", page.room | first -%}
+{%- assign posts = site.categories[page.room] -%}
+{%- if posts.size > 0 -%}
+{%- assign live = posts | where_exp: "p", "p.preview != true" -%}
+{%- assign soon = posts | where_exp: "p", "p.preview == true" | reverse -%}
+<div class="wrap"><div class="mast"><div><h1>{{ room.heading }}</h1><p>{{ room.lead }}</p></div>
+{%- if page.room == "parents" %}{% include art/mast-parents.svg %}{% elsif page.room == "kids" %}{% include art/mast-kids.svg %}{% else %}{% include art/mast-trends.svg %}{% endif -%}
+</div>
+<section aria-label="글 목록" class="{% if page.room == 'kids' %}playbooks{% else %}stories{% endif %}">
+{% for post in live limit: 6 %}{% include card.html post=post %}{% endfor %}
+{% for post in soon %}{% include card.html post=post %}{% endfor %}
+</section>
+{% if live.size > 6 %}<section class="older"><h2>지난 글</h2><ol>
+{% for post in live offset: 6 %}<li><a href="{{ post.url | relative_url }}">{% include cover.html post=post named=true lazy=true %}<span><span class="name">{{ post.title | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time></span></a></li>
+{% endfor %}</ol></section>{% endif %}
+</div>
+{%- else -%}
+{%- assign goal = nil -%}
+{%- for r in site.data.rooms -%}
+{%- if goal == nil and r.key != page.room -%}
+{%- assign ready = site.categories[r.key] | where_exp: "p", "p.preview != true" -%}
+{%- if ready.size > 0 -%}{%- assign goal = r -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+<div class="wrap letter"><div class="headline"><h1>{{ room.heading }}</h1><p>{{ room.lead }}</p></div>
+{% if page.room == "parents" %}{% include art/mast-parents.svg %}{% elsif page.room == "kids" %}{% include art/mast-kids.svg %}{% else %}{% include art/mast-trends.svg %}{% endif %}
+<div class="notice"><h2>{{ room.empty }}</h2>
+{%- if goal -%}
+<p>기다리는 동안 {{ goal.object }} 먼저 읽어 보세요.</p><a class="cta" href="{{ goal.key | prepend: '/' | append: '/' | relative_url }}">{{ goal.name }} 보기 {% include art/arrow.svg %}</a>
+{%- else -%}
+<p>기다리는 동안 온가족 AI 소개를 먼저 읽어 보세요.</p><a class="cta" href="{{ '/about/' | relative_url }}">소개 보기 {% include art/arrow.svg %}</a>
+{%- endif -%}
+</div></div>
+{%- endif -%}

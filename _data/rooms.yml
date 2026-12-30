@@ -1,0 +1,25 @@
+# 세 방의 이름과 문구. key는 글의 category, 주소와 같다.
+- key: parents
+  place: 거실
+  sign: 부모편
+  name: 부모편
+  object: 부모편을
+  heading: 거실, 부모편
+  lead: 아이와 AI를 안전하게 쓰는 법을 모았어요.
+  empty: 첫 글을 가져오는 중이에요
+- key: kids
+  place: 놀이방
+  sign: 아이편
+  name: 아이편
+  object: 아이편을
+  heading: 놀이방, 아이편
+  lead: 어른과 함께 읽고, 직접 해 보세요.
+  empty: 첫 글을 가져오는 중이에요
+- key: trends
+  place: 현관
+  sign: AI 트렌드
+  name: 트렌드
+  object: 트렌드를
+  heading: 오늘의 AI 트렌드
+  lead: 현관에서 만나는 쉬운 AI 소식
+  empty: 첫 소식을 가져오는 중이에요

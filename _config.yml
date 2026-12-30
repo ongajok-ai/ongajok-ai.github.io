@@ -1,0 +1,42 @@
+title: 온가족 AI
+description: 부모도 아이도 쉽게 배우는 AI.
+url: https://ongajok-ai.github.io
+baseurl: ""
+lang: ko
+locale: ko_KR
+timezone: Asia/Seoul
+theme: null
+permalink: /:categories/:title/
+future: true # 예고 글은 앞날의 날짜를 쓴다
+
+plugins:
+  - jekyll-seo-tag
+
+youtube: https://www.youtube.com/@ongajok_ai
+instagram: https://www.instagram.com/ongajok_ai/
+logo: /assets/images/apple-touch-icon.png
+social:
+  name: 온가족 AI
+  links:
+    - https://www.youtube.com/@ongajok_ai
+    - https://www.instagram.com/ongajok_ai/
+
+defaults:
+  - scope: { path: "" }
+    values:
+      image: { path: /assets/images/share.png, width: 1200, height: 630, alt: 온가족 AI. 부모도 아이도 쉽게 배우는 AI }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - _design/
+  - _brand/
+  - _preview/
+  - _site/
+  - vendor/
+  - script/
+  - .bundle/
+  - .omc/
+  - Gemfile
+  - Gemfile.lock
+  - README.md

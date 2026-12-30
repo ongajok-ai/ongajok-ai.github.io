@@ -1,0 +1,4 @@
+{%- comment -%} cover에 /가 있으면 그림 주소, 없으면 assets/art/covers의 이름. 비어 있으면 방의 기본 표지. {%- endcomment -%}
+{%- assign cover = include.post.cover | default: include.post.categories[0] -%}
+{%- unless cover contains "/" -%}{%- assign cover = cover | prepend: "/assets/art/covers/" | append: ".svg" -%}{%- endunless -%}
+<span class="cover"{% if include.named %} style="view-transition-name:cover-{{ include.post.slug | slugify }}"{% endif %}><img src="{{ cover | relative_url | escape }}" width="480" height="260" alt="{{ include.alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %}></span>

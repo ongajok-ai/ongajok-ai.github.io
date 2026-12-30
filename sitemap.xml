@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{%- comment -%} jekyll-sitemap은 예고 글을 뺄 수 없어 직접 만든다. {%- endcomment -%}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ '/' | absolute_url }}</loc></url>
+{%- for r in site.data.rooms %}
+<url><loc>{{ r.key | prepend: '/' | append: '/' | absolute_url }}</loc></url>
+{%- endfor %}
+<url><loc>{{ '/about/' | absolute_url }}</loc></url>
+{%- assign live = site.posts | where_exp: "p", "p.preview != true" -%}
+{%- for post in live %}
+<url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+</urlset>

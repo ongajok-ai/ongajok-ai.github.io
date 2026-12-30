@@ -1,0 +1,5 @@
+{%- assign files = "name,school,address,photo" | split: "," -%}
+{%- assign labels = "이름,학교,주소,얼굴 사진" | split: "," -%}
+<ul class="privacy">
+{%- for file in files -%}<li><img src="{{ '/assets/art/privacy/' | relative_url }}{{ file }}.svg" width="100" height="100" alt="">{{ labels[forloop.index0] }}</li>{%- endfor -%}
+</ul>

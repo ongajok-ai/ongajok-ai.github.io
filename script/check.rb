@@ -1,0 +1,77 @@
+# 빌드 결과의 내부 링크, 자산, 기본 정보를 검사한다.
+# 사용: bundle exec ruby script/check.rb _site
+require "nokogiri"
+require "uri"
+
+root = File.expand_path(ARGV[0] || "_site")
+host = "https://ongajok-ai.github.io"
+rooms = %w[parents kids trends]
+errors = []
+pages = Dir.glob("#{root}/**/*.html")
+errors << "HTML이 없습니다: #{root}" if pages.empty?
+
+resolve = lambda do |url|
+  path = URI.decode_www_form_component(url.sub(/\A#{host}/, "").sub(/[?#].*/m, ""))
+  file = File.join(root, path)
+  file = File.join(file, "index.html") if path.end_with?("/")
+  File.file?(file) ? file : nil
+end
+docs = pages.to_h { |f| [f, Nokogiri::HTML5(File.read(f, encoding: "UTF-8"))] }
+
+docs.each do |file, doc|
+  name = file.delete_prefix(root)
+  bad = ->(message) { errors << "#{name}: #{message}" }
+
+  bad["lang이 ko가 아님"] unless doc.at("html")["lang"] == "ko"
+  bad["h1이 하나가 아님"] unless doc.css("h1").size == 1
+  { "title" => "제목", "meta[name=description][content]" => "설명", "link[rel=canonical]" => "canonical",
+    "meta[property='og:image']" => "공유 이미지" }.each { |css, label| bad["#{label} 없음"] unless doc.at(css) }
+  bad["주소의 방을 알 수 없음. category를 확인하세요"] if doc.at("article") && !rooms.include?(name.split("/")[1])
+
+  ids = doc.css("[id]").map { |e| e["id"] }
+  bad["겹친 id: #{ids.tally.select { |_, n| n > 1 }.keys}"] if ids.uniq.size != ids.size
+
+  cards = doc.css(".stories > a, .playbooks > a, .older a").map { |e| e["href"] }
+  bad["같은 주소를 쓰는 글: #{cards.tally.select { |_, n| n > 1 }.keys}"] if cards.uniq.size != cards.size
+
+  urls = doc.css("[href]").map { |e| e["href"] } + doc.css("[src]").map { |e| e["src"] } +
+         doc.css("[data-cover]").map { |e| e["data-cover"] } + doc.css("[data-surprised]").map { |e| e["data-surprised"] } +
+         doc.css("meta[property='og:image']").map { |e| e["content"] }
+  urls.uniq.each do |url|
+    if url.start_with?("#")
+      bad["없는 위치 #{url}"] unless ids.include?(url[1..])
+    elsif url.start_with?(host) || (url.start_with?("/") && !url.start_with?("//"))
+      target = resolve[url]
+      next bad["깨진 주소 #{url}"] unless target
+      anchor = url[/#(.+)/, 1]
+      bad["없는 위치 #{url}"] if anchor && docs[target] && !docs[target].at_css("[id='#{anchor}']")
+    elsif !url.match?(/\A(https|mailto):/)
+      bad["알 수 없는 주소 #{url.inspect}"]
+    end
+  end
+end
+
+Dir.glob("#{root}/**/*.css").each do |file|
+  File.read(file).scan(/url\(["']?([^)"']+)/).flatten.each do |url|
+    next if url.start_with?("data:")
+    errors << "#{file.delete_prefix(root)}: 깨진 주소 #{url}" unless File.file?(File.expand_path(url, File.dirname(file)))
+  end
+end
+
+noindex = docs.select { |_, doc| doc.at("meta[name=robots][content=noindex]") }.keys
+%w[feed.xml sitemap.xml].each do |file|
+  xml = Nokogiri::XML(File.read(File.join(root, file)), &:strict)
+  xml.remove_namespaces!
+  (xml.xpath("//loc").map(&:text) + xml.xpath("//link/@href").map(&:value)).each do |url|
+    errors << "#{file}: 깨진 주소 #{url}" unless resolve[url]
+    errors << "#{file}: 예고 글이 들어감 #{url}. preview: true를 따옴표 없이 쓰세요" if noindex.include?(resolve[url])
+  end
+end
+errors << "robots.txt 없음" unless File.file?(File.join(root, "robots.txt"))
+
+if errors.empty?
+  puts "이상 없음: #{pages.size}개 화면"
+else
+  puts errors
+  exit 1
+end

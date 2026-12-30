@@ -1,0 +1,4 @@
+{%- comment -%} title_parts가 있으면 묶음 안에서는 줄이 바뀌지 않는다. {%- endcomment -%}
+{%- if include.post.title_parts -%}
+{%- for part in include.post.title_parts -%}{% if forloop.first %}{{ part | escape }}{% else %}{{ " " }}<span>{{ part | escape }}</span>{% endif %}{%- endfor -%}
+{%- else -%}{{ include.post.title | escape }}{%- endif -%}

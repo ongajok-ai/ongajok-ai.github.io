@@ -1,0 +1,13 @@
+_design/
+_brand/
+_preview/
+_drafts/
+.env*
+_site/
+vendor/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+.omc/
+.DS_Store
