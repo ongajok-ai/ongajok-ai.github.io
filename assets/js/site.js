@@ -9,7 +9,7 @@ function playVideo(link) {
   frame.allowFullscreen = true
   frame.referrerPolicy = 'strict-origin-when-cross-origin'
   const box = document.createElement('div')
-  box.className = 'movie'
+  box.className = 'tall' in link.dataset ? 'movie tall' : 'movie'
   box.append(frame)
   link.replaceWith(box)
   frame.focus()

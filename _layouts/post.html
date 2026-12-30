@@ -11,7 +11,7 @@ layout: default
 {%- endif -%}
 </div></header>
 {% if page.video and page.video != "" -%}
-<a class="movie" href="https://www.youtube.com/watch?v={{ page.video | url_encode }}" data-video="{{ page.video | url_encode }}" data-title="{{ page.title | escape }}" aria-label="영상 재생{% if page.cover_alt %}. 표지: {{ page.cover_alt | escape }}{% endif %}">{% include cover.html post=page named=true %}<span class="playIcon">{% include art/play.svg %}</span></a>
+<a class="movie" href="https://www.youtube.com/watch?v={{ page.video | url_encode }}" data-video="{{ page.video | url_encode }}"{% if page.shorts %} data-tall{% endif %} data-title="{{ page.title | escape }}" aria-label="영상 재생{% if page.cover_alt %}. 표지: {{ page.cover_alt | escape }}{% endif %}">{% include cover.html post=page named=true %}<span class="playIcon">{% include art/play.svg %}</span></a>
 {%- elsif page.show_cover != false -%}
 {% include cover.html post=page named=true alt=page.cover_alt %}
 {%- endif %}
