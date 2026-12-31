@@ -1,0 +1,16 @@
+{%- capture jobs -%}
+회의 메모를 세 줄로 줄이기|light|원래 메모가 옆에 있으니 틀려도 바로 보여요.
+아이 약을 몇 시간마다 먹이는지 묻기|check|건강에 관한 답은 두 AI가 똑같이 틀릴 수도 있어요. 약 설명서를 보고 약사에게 꼭 물어보세요.
+가게 소개 글을 함께 다듬기|main|정답이 없고 여러 번 고쳐 가는 일이라, 손에 익은 AI가 편해요.
+후기 200개를 칭찬과 불만으로 나누기|light|쉬운 일이 되풀이돼요. 몇 개만 뽑아 봐도 잘 나눴는지 알 수 있어요.
+전세 계약에서 조심할 점 찾기|check|이름과 주소는 빼고 물어보고, 계약서 원문과 전문가에게 다시 확인하세요.
+부모님과 갈 2박 3일 여행 짜기|main|이동 시간, 식사, 체력을 함께 따져야 해요. 문 여는 시간은 가게에 직접 확인하고요.
+{%- endcapture -%}
+{%- assign rows = jobs | strip | newline_to_br | split: "<br />" -%}
+<div class="mx mx-play mx-sort"><h3><span>나눠 보기</span>이 일은 누구에게 맡길까?</h3>
+{%- for r in rows -%}{%- assign c = r | strip | split: "|" -%}
+<div class="mx-job" data-best="{{ c[1] }}"><p class="mx-task" tabindex="-1"><small>{{ forloop.index }}/{{ rows.size }}</small>{{ c[0] }}</p>
+<div class="mx-picks jsonly" role="group" aria-label="맡길 AI 고르기"><button type="button" data-pick="light">{% include multi-ai/robot.html who="light" %}가벼운 AI</button><button type="button" data-pick="main">{% include multi-ai/robot.html %}주력 AI</button><button type="button" data-pick="check"><span>{% include multi-ai/robot.html %}{% include multi-ai/robot.html who="other" %}</span>한 번 더 확인</button></div>
+<p class="mx-why"><b>온가족 AI의 선택은 {% case c[1] %}{% when "light" %}가벼운 AI{% when "main" %}주력 AI{% else %}한 번 더 확인{% endcase %}.</b> {{ c[2] }}</p></div>
+{%- endfor -%}
+<p class="mx-say jsonly" role="status"></p><button type="button" class="cta mx-next" hidden>다음 일</button></div>

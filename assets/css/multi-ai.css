@@ -1,0 +1,130 @@
+/* 「AI 하나만 쓰면 손해일까?」 글의 그림과 놀이. 가벼운 AI는 보라, 주력은 주황, 확인하는 AI는 하늘, 토큰은 민트로 끝까지 같게 쓴다. */
+.mx{margin:30px 0 34px;--light:#a793f0;--main:#ff8a6b;--other:#74bcf5}
+.mx p,.mx li{font-size:17px;line-height:1.55}
+.mx [hidden]{display:none!important}
+.mx .arrow{width:24px;height:24px;stroke-width:2.6}
+.mx-bot{width:58px;stroke-width:3.2}
+.mx-fig{background:var(--milk);border-radius:12px;padding:24px}
+.mx-play{background:var(--milk);border:2.8px solid var(--ink);border-radius:14px;padding:24px 26px 22px}
+.mx-play h3{font-size:27px;line-height:1.25;margin-bottom:16px}
+.mx-play h3 span{display:table;background:var(--accent);border:2px solid;border-radius:7px;font-size:17px;padding:4px 11px;margin:-41px 0 12px;transform:rotate(-1.5deg)}
+.mx figcaption,.mx .mx-cap{font-size:15px;line-height:1.6;color:var(--muted);margin-top:16px;text-wrap:pretty}
+.mx .mx-say{font-weight:700;font-size:18px;margin-top:14px}
+.mx .cta{font-size:20px;min-height:50px;padding:9px 20px;margin-top:14px}
+.mx .cta.light{background:var(--paper);color:var(--ink);border:2px solid}
+.mx .cta.jsonly{display:inline-flex}html:not(.js) .mx .jsonly{display:none}
+.mx-acts{display:flex;flex-wrap:wrap;gap:0 10px}
+/* 도구 수 */
+.mx-chips{border:0;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.mx-chips label{position:relative}
+.mx-chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mx-chips span{display:flex;align-items:center;min-height:46px;padding:6px 15px;border:2px solid var(--ink);border-radius:23px;background:var(--paper);font-size:17px;font-weight:700}
+.mx-chips input:checked+span{background:var(--ink);color:#fff}
+.mx-chips input:focus-visible+span{outline:4px solid #075dc0;outline-offset:3px}
+.mx-crowd{display:grid;grid-template-columns:repeat(20,1fr);gap:7px 3px}
+.mx-crowd i{aspect-ratio:5/7;position:relative;transition:opacity .25s}
+.mx-crowd i:before,.mx-crowd i:after{content:"";position:absolute;background:var(--g);border:1px solid var(--ink)}
+.mx-crowd i:before{width:48%;height:35%;border-radius:50%;left:26%;top:0}
+.mx-crowd i:after{width:84%;height:57%;left:8%;bottom:0;border-radius:45% 45% 12% 12%}
+.mx .g0{--g:#fff}.mx .g1{--g:#d3f0ea}.mx .g2{--g:#86d8cb}.mx .g3{--g:#29a897}.mx .g4{--g:#1f2a5a}
+.mx-tools[data-on] .mx-crowd i:not(.on){opacity:.18}
+.mx .mx-key{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px}
+.mx .mx-key li{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.mx-key i{width:15px;height:15px;border-radius:4px;background:var(--g);border:1.5px solid var(--ink)}
+.mx-key li.on{font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* 주력 하나 */
+.mx-orgs{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1.6vw,12px);height:120px}
+.mx-orgs span{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.mx-orgs span:nth-child(6){margin-right:0}
+.mx-orgs i:nth-child(1){background:var(--light);flex:12}.mx-orgs i:nth-child(2){background:var(--other);flex:10}.mx-orgs i:nth-child(3){background:var(--main);flex:78}
+.mx-orgs .mix i:nth-child(1){flex:30}.mx-orgs .mix i:nth-child(2){flex:34}.mx-orgs .mix i:nth-child(3){flex:36}
+.mx-orgs i+i{border-top:2px solid var(--ink)}
+.mx-two{display:grid;grid-template-columns:6fr 4fr;gap:10px;margin-top:10px;text-align:center;font-size:17px;line-height:1.35}
+.mx-two b{border-top:2px solid var(--ink);padding-top:7px}
+/* 토큰과 값 */
+.mx .mx-step{font:400 21px/1.35 var(--display);display:flex;gap:9px;align-items:baseline}
+.mx-step b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;flex:none;font-weight:400}
+.mx-bits{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 26px}
+.mx-bits span{background:#9fe3d8;border:2px solid var(--ink);border-radius:7px;padding:3px 10px;font:400 20px/1.4 var(--display)}
+.mx-pay{display:grid;grid-template-columns:auto auto 1fr auto 1.35fr;align-items:center;gap:20px 12px;margin-top:16px}
+.mx-cells{display:grid;grid-template-columns:repeat(4,15px);gap:4px}
+.mx-cells i{height:15px;background:#9fe3d8;border:1.5px solid var(--ink);border-radius:3px}
+.mx-who{text-align:center;font-size:15px;line-height:1.35;font-weight:700}
+.mx-who .mx-bot{margin:0 auto 4px}
+.mx-coins div{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;max-width:166px}
+.mx-coins i{width:14px;height:14px;border-radius:50%;background:var(--sun);border:1.5px solid var(--ink)}
+.mx-coins i.half{clip-path:inset(0 50% 0 0)}
+.mx-coins b{font:400 25px/1.2 var(--display)}
+/* 두 번만 묻기 */
+.mx-tree{display:grid;grid-template-columns:1.1fr auto 1fr;gap:8px 12px;align-items:center}
+.mx-tree .q{background:var(--paper);border:2.4px solid var(--ink);border-radius:12px;padding:16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.mx-tree b{font:400 21px/1.3 var(--display);display:block}
+.mx-tree .q span,.mx-tree .a>span{font-size:15px;line-height:1.45;color:var(--muted);margin-top:4px;display:block}
+.mx-tree .a{text-align:center}
+.mx-tree .a>div{display:flex;justify-content:center;margin-bottom:5px}
+.mx-tree .yes{font-weight:700;font-size:16px;text-align:center}.mx-tree .yes svg{margin:auto}
+.mx-tree .no{grid-column:1/-1;font-weight:700;font-size:16px;display:flex;align-items:center;gap:5px;width:calc((100% - 60px)*.52);justify-content:center}
+.mx-tree .no svg,.mx-down svg{transform:rotate(90deg)}
+.mx-tree .wide{grid-column:1}
+/* 누구에게 맡길까 */
+.mx .mx-task{background:var(--paper);border:2.4px solid var(--ink);border-radius:9px;padding:14px 18px;font:400 23px/1.35 var(--display);outline:none}
+.mx-task small{display:block;font:700 14px/1.5 "Pretendard Variable","Apple SD Gothic Neo",sans-serif;color:var(--muted)}
+.mx-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mx-picks button{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px 6px 10px;font-weight:700;font-size:16px;line-height:1.3;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;transition:background .15s}
+.mx-picks button>span{display:flex}.mx-picks button>span .mx-bot+.mx-bot{margin-left:-14px}
+.mx-picks button:not([aria-disabled]):hover{background:#fff0c2}
+.mx-picks [aria-disabled]{cursor:default}.mx-picks [aria-disabled]:not([aria-pressed=true],.best){opacity:.45}
+.mx-picks [aria-pressed=true]{background:#ffe698;box-shadow:inset 0 0 0 2px var(--ink)}
+.mx-job .mx-why{margin-top:12px}.mx-job+.mx-job{margin-top:22px}
+/* 두 답 견주기 */
+.mx .mx-ask{background:var(--paper);border:2.4px solid var(--ink);border-radius:22px;padding:10px 20px;font-weight:700;width:fit-content;margin:0 auto 18px;text-align:center}
+.mx-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mx-pair>div{display:flex;flex-direction:column;align-items:center}
+.mx-pair p{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin-top:8px}
+.mx mark{background:var(--sun);color:inherit;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap}
+.mx-down{display:grid;place-items:center;margin:10px 0}
+.mx .mx-find{background:#fff1bf;border:2.4px dashed var(--ink);border-radius:12px;padding:12px 18px;text-align:center}
+/* 넘기는 만큼 드는 값 */
+.mx-slide{display:block;font-weight:700;font-size:18px}
+.mx-slide output{font:400 24px/1.2 var(--display);display:block;margin-top:2px}
+.mx-slide input{width:100%;height:46px;accent-color:var(--ink);margin:0;display:block;cursor:pointer}
+.mx-slide input:focus-visible{outline:4px solid #075dc0;outline-offset:2px}
+.mx-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:10px}
+.mx-name{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:17px;line-height:1.3}
+.mx-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px}
+.mx-dots i{aspect-ratio:1;border-radius:50%;background:var(--light);transition:background .2s,opacity .2s}
+.mx-dots i.on{background:var(--main)}.mx-dots.two i:not(.on){background:none;box-shadow:inset 0 0 0 1px #c9c6bd}
+.mx-cost{display:grid;grid-template-columns:auto 1fr 4.6em;gap:9px 12px;align-items:center;margin-top:22px;font-size:17px}
+.mx-cost>div{height:26px;display:flex;background:#eee5d2;border-radius:5px;overflow:hidden}
+.mx-cost i{display:block;transition:width .2s}.mx-cost .light{background:var(--light)}.mx-cost .main{background:var(--main)}
+.mx-cost strong{font:400 22px/1.2 var(--display)}
+/* 시험지 */
+.mx-test table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx-test :is(th,td){padding:4px;border:0}
+.mx-test th{font:400 20px/1.25 var(--display);vertical-align:bottom;padding-bottom:6px}
+.mx-test th small{display:block;font:600 13px/1.35 "Pretendard Variable","Apple SD Gothic Neo",sans-serif;color:var(--muted)}
+.mx-test th:first-child{width:50%}
+.mx-test input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:600 17px/1.3 "Pretendard Variable","Apple SD Gothic Neo",sans-serif;padding:6px 10px}
+.mx-test input[type=number]{text-align:center;appearance:textfield}
+.mx-test input::-webkit-inner-spin-button{display:none}
+.mx-test input::placeholder{color:#6f7689;font-weight:500}
+.mx-test input:focus-visible{outline:4px solid #075dc0;outline-offset:1px}
+.mx-test input:invalid{border-color:#c0341d;background:#ffece6}
+/* 부탁글 */
+.mx .mx-paste{background:var(--paper);border:2px dashed var(--ink);border-radius:9px;padding:14px 18px;font-size:17px;line-height:1.7;user-select:all}
+.mx .mx-say:empty{margin:0}
+@media(max-width:740px){
+.mx-fig{padding:20px 15px}.mx-play{padding:22px 15px 18px}.mx-play h3{font-size:24px}.mx-play h3 span{margin-top:-38px;font-size:16px}
+.mx p{font-size:16px}.mx .mx-say{font-size:17px}
+.mx-bot{width:48px}
+.mx-crowd{gap:6px 2px}.mx-orgs{height:96px}.mx-two{font-size:15px}
+.mx-bits{gap:4px}.mx-bits span{font-size:18px;padding:3px 8px}
+.mx-pay{gap:22px 5px;grid-template-columns:auto auto auto auto 1fr}.mx .mx-pay .arrow{width:16px;height:16px}
+.mx-cells{grid-template-columns:repeat(3,12px);gap:3px}.mx-cells i{height:12px}.mx-who{font-size:13px}.mx-coins i{width:12px;height:12px}.mx-coins b{font-size:21px}.mx-coins div{gap:2px}
+.mx-tree{gap:8px 6px}.mx-tree .q{padding:12px 11px}.mx-tree b{font-size:18px}.mx-tree .q span,.mx-tree .a>span{font-size:14px}.mx-tree .no{width:calc((100% - 36px)*.52)}
+.mx .mx-task{font-size:20px;padding:12px 14px}.mx-picks{gap:6px}.mx-picks button{font-size:15px;padding:10px 3px}.mx-picks .mx-bot{width:42px}.mx-picks button>span .mx-bot{width:36px;height:42px}
+.mx-pair{gap:9px}.mx-pair p{padding:10px;font-size:15px}
+.mx-stage{gap:6px}.mx .mx-stage .arrow{width:18px}.mx-dots{gap:2px;padding:7px}.mx-name{flex-direction:column;font-size:15px;gap:3px;text-align:center}
+.mx-cost{grid-template-columns:1fr auto;gap:4px 10px}.mx-cost b{grid-column:1/-1;margin-top:6px}
+.mx-test th:first-child{width:46%}.mx-test :is(th,td){padding:3px}.mx-test input{font-size:16px;padding:6px 8px}
+}

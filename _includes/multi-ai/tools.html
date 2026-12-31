@@ -1,0 +1,13 @@
+{%- assign names = "0개,1개,2개,3~5개,6개 이상" | split: "," -%}
+{%- assign rates = "0.6,19.7,34.4,40.5,4.8" | split: "," -%}
+{%- assign heads = "1,20,34,40,5" | split: "," -%}
+<div class="mx mx-play mx-tools"><h3><span>눌러 보기</span>나는 매주 몇 개를 쓸까?</h3>
+<fieldset class="mx-chips jsonly"><legend class="sr">내가 매주 업무에 쓰는 AI 도구 수</legend>
+{%- for n in names -%}<label><input type="radio" name="mx-tools" value="{{ forloop.index0 }}" data-rate="{{ rates[forloop.index0] }}"><span>{{ n }}</span></label>{%- endfor -%}
+</fieldset>
+<div class="mx-crowd" role="img" aria-label="개발자 100명으로 줄이면 AI 도구를 쓰지 않는 사람 1명, 1개 20명, 2개 34명, 3~5개 40명, 6개 이상 5명">
+{%- for h in heads -%}{%- assign g = forloop.index0 -%}{%- assign last = h | plus: 0 -%}{%- for i in (1..last) -%}<i class="g{{ g }}"></i>{%- endfor -%}{%- endfor -%}
+</div>
+<ul class="mx-key">{%- for n in names -%}<li class="g{{ forloop.index0 }}"><i class="g{{ forloop.index0 }}"></i>{{ n }} <b>{{ rates[forloop.index0] }}%</b></li>{%- endfor -%}</ul>
+<p class="mx-say jsonly" role="status">내가 쓰는 도구 수를 눌러 보세요.</p>
+<p class="mx-cap">실제 조사값이에요. 개발자 11,919명의 답을 100명으로 줄여 그렸고, 사람 수는 합이 100이 되도록 반올림했어요.</p></div>

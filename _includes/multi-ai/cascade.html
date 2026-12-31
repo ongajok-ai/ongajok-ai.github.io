@@ -1,0 +1,6 @@
+<div class="mx mx-play mx-cascade"><h3><span>움직여 보기</span>몇 개나 넘기면 이득일까?</h3>
+<label class="mx-slide jsonly">가벼운 AI가 주력 AI에게 넘기는 일 <output>100개 중 20개</output><input type="range" min="0" max="100" value="20"></label>
+<div class="mx-stage"><div><div class="mx-name">{% include multi-ai/robot.html who="light" %}<b>먼저 100개 모두</b></div><div class="mx-dots" aria-hidden="true">{%- for i in (1..100) -%}<i{% if i > 80 %} class="on"{% endif %}></i>{%- endfor -%}</div></div>{% include art/arrow.svg %}<div><div class="mx-name">{% include multi-ai/robot.html %}<b>넘긴 <span class="mx-n">20</span>개만 다시</b></div><div class="mx-dots two" aria-hidden="true">{%- for i in (1..100) -%}<i{% if i <= 20 %} class="on"{% endif %}></i>{%- endfor -%}</div></div></div>
+<div class="mx-cost"><b>나눠 맡기면</b><div aria-hidden="true"><i class="light" style="width:3.28%"></i><i class="main" style="width:19.34%"></i></div><strong class="mx-sum">0.14달러</strong><b>주력 AI만 쓰면</b><div aria-hidden="true"><i class="main" style="width:96.72%"></i></div><strong>0.59달러</strong></div>
+<p class="mx-say">가벼운 AI 0.02달러에 주력 AI 0.12달러를 더해요. 주력 AI만 쓸 때보다 약 77% 적어요.</p>
+<p class="mx-cap">100만 토큰어치 일을 똑같은 크기 100개로 나눴다고 본 계산이에요. 단가 0.02달러와 0.59달러는 위의 실제 평균값이고, 결과를 검사하는 비용은 뺐어요.</p></div>

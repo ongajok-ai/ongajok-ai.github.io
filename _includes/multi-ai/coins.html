@@ -1,0 +1,9 @@
+{%- assign bits = "오늘,저녁,에,비,가,올까,?" | split: "," -%}
+<figure class="mx mx-fig"><p class="mx-step"><b>1</b>글은 작은 조각, 토큰으로 나뉘어요</p>
+<div class="mx-bits" role="img" aria-label="오늘 저녁에 비가 올까? 라는 문장이 일곱 조각으로 나뉜 모습">{%- for b in bits -%}<span>{{ b }}</span>{%- endfor -%}</div>
+<p class="mx-step"><b>2</b>조각 100만 개를 맡기면 값이 이만큼 달라요</p>
+<div class="mx-pay">
+<div class="mx-cells" aria-hidden="true">{%- for i in (1..12) -%}<i></i>{%- endfor -%}</div>{% include art/arrow.svg %}<div class="mx-who">{% include multi-ai/robot.html who="light" %}<span>DeepSeek V4.1<br>Flash 1017</span></div>{% include art/arrow.svg %}<div class="mx-coins"><div aria-hidden="true"><i></i></div><b>0.02달러</b></div>
+<div class="mx-cells" aria-hidden="true">{%- for i in (1..12) -%}<i></i>{%- endfor -%}</div>{% include art/arrow.svg %}<div class="mx-who">{% include multi-ai/robot.html %}<span>Claude<br>Opus 5.5</span></div>{% include art/arrow.svg %}<div class="mx-coins"><div aria-hidden="true">{%- for i in (1..29) -%}<i></i>{%- endfor -%}<i class="half"></i></div><b>0.59달러</b></div>
+</div>
+<figcaption>동전 하나가 0.02달러예요. 값은 2026년 11월 OpenRouter 이용자가 실제로 낸 평균이고, 글을 나눈 모양은 예시예요. 나누는 방법은 모델마다 달라요.</figcaption></figure>
