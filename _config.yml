@@ -15,11 +15,11 @@ plugins:
 youtube: https://www.youtube.com/@ongajok_ai
 instagram: https://www.instagram.com/ongajok_ai/
 # 방문 집계(GoatCounter)의 사이트 코드. 비우면 세지 않는다.
-goatcounter:
+goatcounter: ongajok-ai
 # 검색 등록 확인 표시. 지우면 등록이 풀린다.
 webmaster_verifications:
   google: lXj1qT-fK4y_fXw1Eo7aLGn2YG6cIAV143UFms8yXEk
-naver_site_verification:
+naver_site_verification: e286d75655314e77ec13e26cbb4b653be2e5cd52
 logo: /assets/images/apple-touch-icon.png
 social:
   name: 온가족 AI
