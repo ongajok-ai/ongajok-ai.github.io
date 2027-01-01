@@ -9,6 +9,8 @@ image: /assets/images/next-word-students-share.jpg
 video: "U7eszS7TOe4"
 minutes: 5
 play: true
+series: next-word
+series_label: 학생편
 sources:
   - text: 교육부·과학기술정보통신부, 학교에서의 안전한 생성형 AI 활용 가이드(초등학생용), 2026.12.30
     link: 가이드 원문 보기

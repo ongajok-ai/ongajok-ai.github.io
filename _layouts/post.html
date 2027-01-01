@@ -21,6 +21,8 @@ layout: default
 {% if page.sources %}<section class="source"><h2>출처</h2>
 {%- for s in page.sources %}<div>{{ s.text | escape }}{% if s.url %}<br><a href="{{ s.url | escape }}" target="_blank" rel="noopener">{{ s.link | default: "원문 보기" | escape }} {% include art/external.svg %}<span class="sr">새 탭</span></a>{% endif %}</div>{% endfor -%}
 </section>{% endif %}
+{% include share.html %}
+{% include series.html %}
 {% if key == "kids" %}{% include back.html room=room %}{% else %}
 {%- assign newer = nil -%}{%- assign older = nil -%}{%- assign found = false -%}
 {%- for p in site.categories[key] -%}

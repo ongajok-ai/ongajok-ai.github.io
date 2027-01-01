@@ -1,6 +1,6 @@
 # 온가족 AI 블로그
 
-GitHub Pages가 바로 빌드하는 Jekyll 블로그다. 주소는 https://ongajok-ai.github.io 이다.
+Jekyll 블로그다. `main`에 올리면 GitHub Actions가 검사하고, 이상이 없을 때만 GitHub Pages에 반영한다. 주소는 https://ongajok-ai.github.io 이다.
 
 ## 새 글 쓰기
 
@@ -28,6 +28,7 @@ topic: 가족 약속          # 목록의 작은 분류
 | `minutes: 3` | "3분이면 읽어요" |
 | `steps: true` | `##` 제목 앞에 01, 02 번호를 붙임 |
 | `title_parts: [앞말, 붙여 둘 말]` | 제목 줄이 바뀔 때 떨어지면 안 되는 묶음 |
+| `series: 짧은-영문` | 같은 소재의 글끼리 같은 값을 쓰면 글 끝에서 서로 이어진다. `series_label`(부모편, 학생편, 유아편)을 함께 쓴다 |
 | `sources` | 출처 목록. 항목마다 `text`, `url`, `link`(링크 글자) |
 | `preview: true` | 예고 글. 본문 없이 제목, 설명, 앞날의 `date`만 쓴다. feed와 sitemap에는 빠진다 |
 | `image: /assets/images/파일.png` | 이 글만의 공유 이미지(1200×630) |
@@ -92,3 +93,20 @@ bundle exec jekyll serve --drafts          # http://127.0.0.1:4000
 bundle exec jekyll build
 bundle exec ruby script/check.rb _site
 ```
+
+## 올린 뒤 확인
+
+`main`에 올리면 1~3분 뒤 반영된다. 저장소의 Actions에서 「검사하고 올리기」가 초록색인지 보고, 글 주소를 열어 확인한다. 검사에 걸리면 블로그는 이전 상태 그대로 남는다. 로그에 나온 문제를 고쳐 다시 올린다. 저장소 설정의 Pages → Source가 「GitHub Actions」여야 이렇게 동작한다.
+
+「바깥 링크 확인」은 매주 월요일 오전 9시에 글의 출처 링크가 사라졌는지 본다. 손으로 볼 때는 `bundle exec ruby script/links.rb _site`를 쓴다.
+
+## 인스타 릴스 영상
+
+영상 파일은 이 저장소에 넣지 않는다(사이트 한도가 1GB이고, 넣으면 검사에 걸린다). 인스타에 올릴 때 필요한 공개 주소는 [media 저장소](https://github.com/ongajok-ai/media)에 `<글 이름>/reel.mp4`로 올려 `https://ongajok-ai.github.io/media/<글 이름>/reel.mp4`를 쓴다. 카드 그림은 지금처럼 `assets/images/feed/<글 이름>/`에 둔다.
+
+## 방문 집계와 검색 등록
+
+- 방문은 [GoatCounter](https://www.goatcounter.com)로 센다. `_config.yml`의 `goatcounter`에 사이트 코드를 쓰면 켜지고, 비우면 꺼진다. 켜면 소개 화면에 안내 문장이 함께 나온다.
+- 숫자는 사람 수가 아니라 글을 본 횟수다. 같은 사람이 글 세 개를 보면 3이다.
+- 내 방문을 빼려면 쓰는 브라우저마다 `https://ongajok-ai.github.io/#toggle-goatcounter`를 한 번 연다.
+- `webmaster_verifications`의 `google`과 `naver_site_verification`은 검색 등록 확인 표시다. 지우면 등록이 풀린다.

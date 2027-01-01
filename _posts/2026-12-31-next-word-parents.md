@@ -10,6 +10,8 @@ image: /assets/images/next-word-parents-share.jpg
 video: "m7tesZiLhS0"
 minutes: 5
 play: true
+series: next-word
+series_label: 부모편
 sources:
   - text: Brown et al., Language Models are Few-Shot Learners, 2020
     link: 많은 글로 하는 연습을 다룬 논문

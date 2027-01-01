@@ -1,0 +1,11 @@
+{%- comment -%} 같은 series를 쓰는 다른 글을 series_label과 함께 보여 준다. {%- endcomment -%}
+{%- if page.series -%}
+{%- assign mates = site.posts | where: "series", page.series | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.preview != true" -%}
+{%- if mates.size > 0 -%}
+<section class="series" aria-labelledby="series"><h2 id="series">같은 이야기, 다른 눈높이</h2><ul>
+{%- for post in mates %}
+<li><a data-room="{{ post.categories[0] }}" href="{{ post.url | relative_url }}">{% include cover.html post=post named=false lazy=true %}<span><span class="tag">{{ post.series_label | escape }}</span><span class="name">{{ post.title | escape }}</span></span>{% include art/arrow.svg %}</a></li>
+{%- endfor %}
+</ul></section>
+{%- endif -%}
+{%- endif -%}
