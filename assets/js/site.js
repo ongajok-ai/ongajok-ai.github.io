@@ -82,3 +82,26 @@ document.querySelectorAll('.counting').forEach(game => {
     game.closest('article').querySelectorAll('details').forEach(d => { d.open = false })
   })
 })
+
+// 공유하기. 공유 창이 없는 브라우저에서는 주소를 복사한다.
+document.querySelectorAll('.share').forEach(box => {
+  const url = $('link[rel=canonical]').href
+  const status = box.querySelector('[role=status]')
+  if (!navigator.share && !navigator.clipboard) return
+  box.hidden = false
+  box.querySelector('button').addEventListener('click', async () => {
+    if (navigator.share) {
+      try {
+        return await navigator.share({ title: $('h1').textContent, url })
+      } catch (error) {
+        if (error.name === 'AbortError') return // 공유 창을 그냥 닫음
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      status.textContent = '주소를 복사했어요.'
+    } catch {
+      status.textContent = '공유하지 못했어요. 주소창의 주소를 복사해 주세요.'
+    }
+  })
+})

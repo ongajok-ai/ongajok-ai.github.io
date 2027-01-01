@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#fdf6e6">
 {% if page.noindex or page.preview %}<meta name="robots" content="noindex">
 {% endif %}{% seo %}
-<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+{% if site.naver_site_verification and site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">
+{% endif %}<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
 <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 {%- assign version = site.time | date: "%s" %}
@@ -36,5 +37,6 @@
 <a href="{{ site.youtube }}" target="_blank" rel="noopener">유튜브{% include art/external.svg %}<span class="sr">새 탭</span></a>
 <a href="{{ site.instagram }}" target="_blank" rel="noopener">인스타그램{% include art/external.svg %}<span class="sr">새 탭</span></a>
 </div></div></footer>
-</body>
+{% if site.goatcounter and site.goatcounter != "" %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+{% endif %}</body>
 </html>

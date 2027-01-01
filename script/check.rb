@@ -83,6 +83,10 @@ end
 wants = play["dinner"]["wants"].map { |w| w["key"] }
 errors << "play.yml dinner: 상황을 모두 고르면 남는 메뉴가 없음" if play["dinner"]["menus"].none? { |m| (wants - m["fits"].split).empty? }
 
+Dir.glob("#{root}/**/*.{mp4,m4v,mov,webm}", File::FNM_CASEFOLD).each do |file|
+  errors << "#{file.delete_prefix(root)}: 영상은 이 저장소에 넣지 않습니다. README의 「인스타 릴스 영상」을 보세요"
+end
+
 errors << "robots.txt 없음" unless File.file?(File.join(root, "robots.txt"))
 
 if errors.empty?

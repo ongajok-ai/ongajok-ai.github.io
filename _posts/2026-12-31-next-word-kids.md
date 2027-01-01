@@ -9,6 +9,8 @@ image: /assets/images/next-word-kids-share.jpg
 video: "qFvvWwYkQa8"
 minutes: 3
 play: true
+series: next-word
+series_label: 유아편
 ---
 
 {% include talk.html who="다정이" text="내가 먼저 말하면, 다음 말을 크게 말해 줘!" %}

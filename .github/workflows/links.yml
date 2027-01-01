@@ -1,0 +1,20 @@
+# 글에 건 바깥 링크가 사라졌는지 매주 월요일 아침에 본다. 실패하면 GitHub가 메일로 알린다.
+name: 바깥 링크 확인
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 한국 시간 월요일 오전 9시
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - run: bundle exec ruby script/links.rb _site
