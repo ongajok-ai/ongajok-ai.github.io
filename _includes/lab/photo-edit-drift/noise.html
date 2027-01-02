@@ -1,0 +1,4 @@
+{%- assign dir = '/assets/images/lab/photo-edit-drift/' | relative_url -%}
+<figure class="lab lab-fig"><div class="lab-dir"><span>배울 때: 잡음을 섞어요 ←</span><span>→ 그릴 때: 잡음을 걷어요</span></div>
+<div class="lab-row">{% assign ts = "100,075,050,025,000" | split: "," %}{% assign names = "t = 1,0.75,0.5,0.25,t = 0" | split: "," %}{% for t in ts %}<div><img src="{{ dir }}noise-{{ t }}.webp" width="256" height="256" loading="lazy" alt="{% if forloop.first %}잡음뿐인 그림{% elsif forloop.last %}잡음이 없는 사진{% else %}사진과 잡음이 섞인 그림{% endif %}"><span>{{ names[forloop.index0] }}</span></div>{% endfor %}</div>
+<figcaption>개념 예시 · 눈으로 볼 수 있게 사진 화소에 바로 잡음을 섞었어요. 실제로는 잠재 표현에서 일어나고, 네 걸음의 간격도 이렇게 고르지 않을 수 있어요.</figcaption></figure>

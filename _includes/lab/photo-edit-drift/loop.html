@@ -1,0 +1,17 @@
+{%- assign dir = '/assets/images/lab/photo-edit-drift/' | relative_url -%}
+<figure class="lab lab-fig lab-wide lab-loop"><p class="half">앞 절반: 줄여서 다시 그려요</p><ol>
+<li><span class="pic"><img src="{{ dir }}start.webp" width="560" height="560" alt=""></span><b>고칠 사진</b><small><strong>1024×1024×3</strong><br>화소마다 숫자 3개</small></li>
+<li class="do"><p>인코더 E<span>VAE의 앞쪽. 줄이기</span><i class="lab-err">① 줄이며 잃은 것</i></p></li>
+<li><span class="pic">{% include lab/photo-edit-drift/latent.html %}</span><b>잠재 표현</b><small><strong>128×128×32</strong><br>작은 그림 32장</small></li>
+<li class="do"><p>2×2씩 묶어 토큰으로<span>64×64 = 4,096개, 하나에 숫자 128개</span></p></li>
+<li><span class="pic t-noise"><img src="{{ dir }}noise-100.webp" width="256" height="256" alt=""></span><b>잡음에서 시작</b><small>토큰 <strong>4,096×128</strong><br>빈 종이 구실</small></li>
+<li class="do"><p>DiT, 네 걸음<span>함께 보는 조건</span><span class="lab-in"><i class="t-latent">사진 토큰 4,096개</i><i class="t-text">부탁 문장 최대 512개</i></span><i class="lab-err">② 다시 그리며 달라진 것</i></p></li>
+<li><span class="pic">{% include lab/photo-edit-drift/latent.html %}</span><b>새 잠재 표현</b><small><strong>128×128×32</strong><br>토큰을 도로 펼침</small></li>
+</ol><p class="half">뒤 절반: 사진으로 되돌려 저장해요</p><ol class="end">
+<li><span class="pic">{% include lab/photo-edit-drift/latent.html %}</span><b>새 잠재 표현</b><small>위의 마지막 칸이에요</small></li>
+<li class="do"><p>디코더 D<span>VAE의 뒤쪽. 펴기</span><i class="lab-err">③ 펴며 달라진 것</i></p></li>
+<li><span class="pic"><img src="{{ dir }}same-01.webp" width="560" height="560" alt=""></span><b>새 사진</b><small><strong>1024×1024×3</strong><br>0~255로 반올림</small></li>
+<li class="do"><p>파일로 저장<span>JPEG라면 한 번 더 압축</span><i class="lab-err">④ 저장하며 잃은 것</i></p></li>
+<li class="lab-back">저장한 사진이 다음 바퀴의 “고칠 사진”이 돼요</li>
+</ol>
+<figcaption>모양의 숫자는 공개 모델 <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/e7b7dc27f91deacad38e78976d1f2b499d76a294">FLUX.2 klein 4B의 공식 설정</a>(vae와 transformer의 config.json)과 <a href="https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/flux2/pipeline_flux2_klein.py">diffusers의 공식 코드</a>에서 확인했어요. 사진은 이 모델의 결과가 아니라 자리를 보여 주는 예시예요. 다른 모델은 숫자도 구조도 다를 수 있어요.</figcaption></figure>

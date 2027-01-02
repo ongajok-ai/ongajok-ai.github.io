@@ -1,0 +1,6 @@
+<div class="lab lab-fig"><table class="lab-cards"><caption>네 논문은 서로 다른 것을 쟀어요</caption><thead><tr><th scope="col">논문</th><th scope="col">되풀이한 것</th><th scope="col">잰 것</th><th scope="col">주된 까닭</th><th scope="col">고치는 법</th></tr></thead><tbody>
+<tr><th scope="row">REED-VAE</th><td data-l="되풀이한 것">VAE 왕복만, 그리고 VAE가 낀 편집</td><td data-l="잰 것">온 사진의 화소 오차와 눈에 띄는 차이</td><td data-l="주된 까닭">VAE</td><td data-l="고치는 법">디코더를 다시 가르치기</td></tr>
+<tr><th scope="row">Why Do DiT Editors Drift?</th><td data-l="되풀이한 것">“그대로 둬”. DiT만, VAE만, 둘 다</td><td data-l="잰 것">색처럼 천천히 변하는 것과 잔무늬를 나눈 차이</td><td data-l="주된 까닭">색은 DiT, 잔무늬는 VAE도 큼</td><td data-l="고치는 법">학습 없이 평균과 퍼짐을 기준에 맞추기</td></tr>
+<tr><th scope="row">ForceEdit</th><td data-l="되풀이한 것">서로 다른 진짜 편집 부탁</td><td data-l="잰 것">안 고친 곳의 색 이동과 방향</td><td data-l="주된 까닭">모델의 색 버릇과 VAE·8비트 저장, 둘 다</td><td data-l="고치는 법">색 버릇 빼기 + 고쳐 가는 기준 사진</td></tr>
+<tr><th scope="row">On-Policy Self-Distillation</th><td data-l="되풀이한 것">“그대로 둬”와 진짜 편집 부탁</td><td data-l="잰 것">부탁에 성공한 비율, 무너진 비율</td><td data-l="주된 까닭">배울 때와 쓸 때의 입력이 다름</td><td data-l="고치는 법">스스로 만든 흠집 사진으로 다시 배우기</td></tr>
+</tbody></table></div>
