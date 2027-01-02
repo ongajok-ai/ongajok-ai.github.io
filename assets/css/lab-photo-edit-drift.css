@@ -1,7 +1,6 @@
 /* 「다락 연구실: AI 사진 편집, 오차는 어디서 생기고 어떻게 쌓일까」의 그림, 수식, 체험.
    같은 데이터는 끝까지 같은 색: 사진 하늘, 잠재 표현 민트, 잡음 회색, 부탁 노랑, 오차 빨강.
    세 갈래: 다시 그리기 빨강 동그라미, VAE 초록 네모, JPEG 파랑 세모. */
-[data-room=lab]{--accent:var(--sun)}
 .lab,.lab-eq{--same:#d9481f;--vae:#1f9e8f;--jpeg:#4f86d9;--latent:#bfeae2;--photo:#c9e6fa;--text:#ffe08a;--noise:#dcdde0;--card:#fffdf6}
 .lab{margin:30px 0 34px}
 .lab :is(p,li,dd,dt){font-size:17px;line-height:1.55}

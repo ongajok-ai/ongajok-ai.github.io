@@ -5,8 +5,9 @@ description: 압축하고, 다시 그리고, 되돌리고, 저장하는 한 바�
 date: 2027-01-03
 category: lab
 topic: 이미지 생성
-cover: /assets/images/photo-edit-drift.jpg
-image: /assets/images/photo-edit-drift-share.jpg
+cover: /assets/images/lab-photo-edit-drift.jpg
+cover_alt: 사진을 줄이고, 다시 그리고, 펴고, 저장하는 한 바퀴. 화살표마다 오차가 생기는 곳에 번호가 붙어 있다.
+image: /assets/images/lab-photo-edit-drift-share.jpg
 show_cover: false
 steps: true
 minutes: 30
