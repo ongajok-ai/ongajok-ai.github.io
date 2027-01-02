@@ -17,10 +17,10 @@ REV = "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
 
 def cut(z, t=1.0, k=0, p=1.0, min_p=0.0):
     """점수 z (어휘 크기,) -> 자르고 다시 맞춘 확률 (어휘 크기,)"""
-    if t == 0:  # 그리디: 1등에게 확률을 모두 준다
+    if t == 0:  # 그리디: 1등 하나에게 모두 준다(동점이면 그중 하나)
         return torch.nn.functional.one_hot(z.argmax(), z.numel()).float()
     q = (z / t).softmax(-1)
-    if k:  # k등보다 낮으면 0
+    if k:  # k등보다 낮으면 0. k등과 동점이면 함께 남는다
         q = q * (q >= q.topk(k).values[-1])
         q = q / q.sum()
     if p < 1:  # 큰 것부터 더해 p에 닿을 때까지만 남긴다

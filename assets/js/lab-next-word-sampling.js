@@ -45,14 +45,15 @@
         let r = Math.random(), i = 0
         while (i < now.p.length && (r -= now.p[i]) >= 0) i++
         if (i === now.p.length && !now.tail) i = now.p.findLastIndex(x => x > 0) // 반올림으로 남은 아주 작은 몫
-        const w = i < now.p.length ? `${i + 1}. ${d.w[i]}` : '50등 밖'
-        counts.set(w, (counts.get(w) || 0) + 1)
+        counts.set(i, (counts.get(i) || 0) + 1) // i가 50이면 50등 밖의 여러 토큰을 합친 묶음
       }
-      const list = [...counts].sort((a, b) => b[1] - a[1]), total = list.reduce((a, x) => a + x[1], 0)
-      tally.replaceChildren(...list.slice(0, 12).map(([w, c]) => { const li = document.createElement('li'); li.textContent = `${w} ×${c}`; return li }))
-      if (list.length > 12) { const li = document.createElement('li'); li.textContent = `그 밖에 ${list.length - 12}가지`; tally.append(li) }
-      const kinds = counts.has('50등 밖') ? `${list.length - 1}가지와 50등 밖의 토큰` : `${list.length}가지`
-      say.textContent = `모두 ${total}번 뽑아 ${kinds}${kinds.endsWith('토큰') ? '이' : '가'} 나왔어요. 가장 많은 것은 ${list[0][0].replace(/^\d+\. /, '')}, ${list[0][1]}번이에요.`
+      const out = counts.get(now.p.length) || 0, list = [...counts].filter(([i]) => i < now.p.length).sort((a, b) => b[1] - a[1] || a[0] - b[0])
+      const total = list.reduce((a, x) => a + x[1], out), chips = list.slice(0, 12).map(([i, c]) => `${i + 1}. ${d.w[i]} ×${c}`)
+      if (list.length > 12) chips.push(`50등 안에서 ${list.length - 12}가지 더`)
+      tally.replaceChildren(...chips.map(text => { const li = document.createElement('li'); li.textContent = text; return li }))
+      if (out) { const li = document.createElement('li'); li.className = 'out'; li.textContent = `50등 밖 모두 합쳐 ${out}번`; tally.append(li) }
+      const tie = list.filter(x => x[1] === list[0][1]).length
+      say.textContent = `모두 ${total}번 뽑았어요. ` + (list.length ? `50등 안에서는 ${list.length}가지가 나왔고, 가장 많은 것은 ${d.w[list[0][0]]}${tie > 1 ? ` 등 ${tie}가지` : ''}, ${list[0][1]}번${tie > 1 ? '씩' : ''}이에요.` : '50등 안의 토큰은 나오지 않았어요.') + (out ? ` 50등 밖은 여러 토큰을 합쳐 ${out}번이에요.` : '')
     }
     box.addEventListener('input', () => { reset(); draw() })
     box.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n)))
