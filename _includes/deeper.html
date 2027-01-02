@@ -1,12 +1,13 @@
 {%- comment -%}
 쉬운 글과 다락 연구실 글을 서로 잇는다. 이름이 같으면(/trends/x/와 /lab/x/) 저절로 잇고,
-이름이 다르면 심화 글의 easy 값(예: parents/next-word-parents)으로 잇는다. 아이편에는 잇지 않는다.
+심화 글에 easy 값(예: parents/next-word-parents)이 있으면 이름은 보지 않고 그 글하고만 잇는다. 아이편에는 잇지 않는다.
 easy가 가리키는 글이 없으면 없는 주소를 그대로 내보내 script/check.rb에서 걸리게 한다.
+영어는 쉬운 글이 아직 한국어로만 있을 수 있어 카드만 뺀다. 잘못 쓴 값은 한국어 글에서 걸린다.
 {%- endcomment -%}
 {%- assign here = page.categories[0] -%}
 {%- if here != "kids" -%}
 {%- assign data = site.data[page.lang] | default: site.data -%}{%- include posts.html -%}
-{%- assign missing = nil -%}{%- if here == "lab" -%}{%- assign missing = page.easy -%}{%- endif -%}
+{%- assign missing = nil -%}{%- if here == "lab" and page.lang != "en" -%}{%- assign missing = page.easy -%}{%- endif -%}
 {%- capture cards -%}
 {%- for post in posts -%}
 {%- assign there = post.categories[0] -%}{%- assign lab = nil -%}
@@ -17,7 +18,8 @@ easy가 가리키는 글이 없으면 없는 주소를 그대로 내보내 scrip
 {%- assign labname = lab.url | split: "/" | last -%}{%- assign easyname = easy.url | split: "/" | last -%}
 {%- assign easykey = easyname | prepend: "/" | prepend: easy.categories[0] -%}
 {%- if easykey == missing -%}{%- assign missing = nil -%}{%- endif -%}
-{%- if labname == easyname or lab.easy == easykey -%}{%- unless post.preview -%}
+{%- assign want = lab.easy | default: easykey -%}{%- if lab.easy == nil and labname != easyname -%}{%- assign want = nil -%}{%- endif -%}
+{%- if want == easykey -%}{%- unless post.preview -%}
 {%- assign materoom = data.rooms | where: "key", there | first %}
 {% include mate.html post=post tag=materoom.name %}
 {%- endunless -%}{%- endif -%}

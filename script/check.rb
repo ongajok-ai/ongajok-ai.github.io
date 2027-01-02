@@ -93,7 +93,7 @@ docs.each do |file, doc|
   base = name.start_with?("/en/") ? "/en" : ""
   lab = "#{base}/lab/"
   links = ->(page, css) { page.css(css).map { |a| a["href"] } }
-  bad["위쪽 메뉴나 첫 화면의 글 목록에 다락 연구실이 들어감"] if links[doc, "nav a, .latest a"].any? { |url| url.start_with?(lab) }
+  bad["위쪽 메뉴나 첫 화면의 글 목록에 다락 연구실이 들어감"] if links[doc, "header.bar nav a, .latest a"].any? { |url| url.start_with?(lab) }
   if doc.at(".house") && links[doc, ".attic"] != (docs.key?("#{root}#{lab}index.html") ? [lab] : [])
     bad["첫 화면의 다락이 #{lab} 화면이 있는지와 맞지 않음"]
   end
@@ -104,12 +104,10 @@ docs.each do |file, doc|
   bad["글 끝의 카드가 겹침: #{cards.tally.select { |_, n| n > 1 }.keys}"] if cards.uniq.size != cards.size
   banned = { "kids" => lab, "lab" => "#{base}/kids/" }[room]
   bad["아이편과 다락 연구실은 서로 잇지 않음. easy를 확인하세요"] if banned && cards.any? { |url| url.start_with?(banned) }
-  next if room == "kids"
-  (room == "lab" ? %w[parents trends] : %w[lab]).each do |other|
-    twin = docs["#{root}#{base}/#{other}/#{slug}/index.html"]
-    bad["같은 이름의 글 #{base}/#{other}/#{slug}/로 이어지지 않음"] if twin && !twin.at(".comingsoon") && !cards.include?("#{base}/#{other}/#{slug}/")
-  end
   next unless room == "lab" && !doc.at(".comingsoon")
+  twins = %w[parents trends].map { |r| "#{base}/#{r}/#{slug}/" }.select { |url| (twin = docs[resolve[url]]) && !twin.at(".comingsoon") }
+  # 영어는 easy 값을 화면에서 알 수 없어 한국어 글만 본다
+  bad["같은 이름의 글 #{twins.join(", ")}로 이어지지 않음"] if base.empty? && twins.any? && cards.empty?
   cards.each do |url|
     easy = docs[resolve[url]]
     bad["#{url}에서 이 글로 돌아오는 카드가 없음"] if easy && !links[easy, ".series a"].include?(address[name])
