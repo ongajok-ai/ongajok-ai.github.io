@@ -33,10 +33,10 @@
       put('hours', hours < 1 ? '1시간이 안 돼요' : unit(hours, '시간')); put('usd', hours * 2 < 1 ? '1달러가 안 돼요' : unit(hours * 2, '달러'))
       put('byte', `가중치 1바이트에 계산 ${unit(flop / size, '번이')} 들어 있어요.`)
       const few = ratio < 20, many = ratio > 22.4
-      put('ratio', `파라미터 하나에 토큰 ${ratio < 1 ? '1개가 안 돼요' : unit(ratio, '개예요')}. ${few ? 'Chinchilla가 권한 20~22개보다 글을 덜 읽힌 편이에요.' : many ? 'Chinchilla가 권한 20~22개보다 글을 더 읽힌 편이에요.' : 'Chinchilla가 권한 20~22개와 비슷해요.'}`)
+      put('ratio', `파라미터 하나에 토큰 ${ratio < 1 ? '1개가 안 돼요' : unit(ratio, '개예요')}. Chinchilla 표 3의 경험칙(20~22개)${few ? '보다 적어요.' : many ? '보다 많아요.' : '과 비슷해요.'}`)
       box.querySelector('.gg-gpus').innerHTML = '<i></i>'.repeat(gpus)
-      const days = hours / 1000 / 24, time = days >= 365 ? `${text(+(days / 365).toFixed(1))}년을` : days >= 1 ? `${text(+days.toFixed(1))}일을` : days * 24 >= 1 ? `${text(+(days * 24).toFixed(1))}시간을` : '한 시간이 안 되게'
-      box.querySelector('.lab-say').textContent = `코드만 있으면 데이터를 구해도 GPU 1,000대로 ${time} 다시 학습해야 해요. 가중치까지 있으면 80GB GPU ${gpus}대로 바로 돌려요.`
+      const days = hours / 1000 / 24, time = days >= 365 ? `${text(+(days / 365).toFixed(1))}년이에요` : days >= 1 ? `${text(+days.toFixed(1))}일이에요` : days * 24 >= 1 ? `${text(+(days * 24).toFixed(1))}시간이에요` : '한 시간이 안 돼요'
+      box.querySelector('.lab-say').textContent = `코드만 있으면 데이터를 구해도 학습을 다시 해야 해요. 대수만큼 빨라진다고 놓으면 GPU 1,000대로 ${time}. 가중치까지 있으면 이 학습을 건너뛰어요. 대신 돌리려면 80GB GPU가 적어도 ${gpus}대 필요해요.`
     }
     box.addEventListener('input', e => {
       if (e.target.type === 'radio') e.target.value.split(',').forEach((x, k) => { const name = 'ndb'[k]; sliders.find(i => i.name === name).value = list[name].indexOf(+x) })

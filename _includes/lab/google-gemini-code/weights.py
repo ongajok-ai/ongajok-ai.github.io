@@ -4,7 +4,7 @@
 # ///
 """코드만 있는 모델과 가중치까지 있는 모델을 견준다.
 
-uv run weights.py 모델폴더 글.parquet     (글.txt도 된다)
+uv run weights.py 모델폴더 글.parquet     (512토큰보다 긴 글.txt도 된다)
 모델폴더: HuggingFaceTB/SmolLM2-135M의 파일을 받아 둔 곳
 """
 import json, math, pathlib, sys
@@ -17,13 +17,13 @@ GROUP = 64  # 눈금 하나를 나눠 쓰는 숫자의 개수
 
 def squeeze(w, bits):
     """64개씩 묶어 눈금을 정하고 b비트 정수로 반올림한다.
-    돌려주는 것: 다시 편 가중치, 실제로 저장한 바이트 수"""
+    돌려주는 것: 다시 편 가중치, 비트와 눈금을 더한 바이트 수(파일은 안 쓴다)"""
     flat = w.float().reshape(-1)
     pad = -flat.numel() % GROUP
     g = torch.nn.functional.pad(flat, (0, pad)).reshape(-1, GROUP)
     top = 2 ** (bits - 1) - 1  # 4비트면 -7~7
     step = (g.abs().amax(1, keepdim=True) / top).half().float()
-    step = step.clamp(min=1e-7)
+    step = step.clamp(min=1e-7)  # 0으로 나누지 않게
     q = (g / step).round().clamp(-top, top)
     code = (q + top).to(torch.uint8).reshape(-1)[: flat.numel()]
     # 정수에서 쓰는 비트만 남겨 빈틈없이 붙인다
@@ -65,6 +65,8 @@ def main(folder, path, rows=64, width=512):
     tok = AutoTokenizer.from_pretrained(folder)
     cut = tok(read(path)[:2_000_000]).input_ids
     rows = min(rows, len(cut) // width)
+    if rows == 0:
+        sys.exit(f"글이 너무 짧아요. {len(cut)}토큰인데 {width}토큰은 있어야 해요.")
     ids = torch.tensor(cut[: rows * width]).reshape(rows, width)
     say = "The capital of France is"
 
