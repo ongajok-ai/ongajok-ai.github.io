@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text -%}
+<div class="neighborhood">{% include art/landscape.svg %}
+<div class="welcome"><h1>{% include art/rays.svg %}{{ t.home.title }}{% include art/rays.svg %}</h1><p>{{ t.home.lead }}</p></div>
+<div class="house"><div class="roof"><div class="wideroof">{% include art/roof-wide.svg %}</div><div class="tinyroof">{% include art/roof-small.svg %}</div></div>
+<div class="rooms">
+{%- for r in data.rooms -%}
+{%- capture floor %}art/floor-{{ r.key }}.svg{% endcapture -%}{%- capture scene %}art/room-{{ r.key }}.svg{% endcapture -%}
+<a class="room" href="{{ r.key | prepend: '/' | prepend: t.root | append: '/' | relative_url }}">{% include {{ floor }} %}<div class="roomart">{% include {{ scene }} %}</div><div class="sign"><div><small>{{ r.place }}</small><b>{{ r.sign }}</b></div><span class="circle">{% include art/arrow.svg %}</span></div></a>
+{%- endfor -%}
+</div>{% include art/base.svg %}</div></div>
+{%- include posts.html -%}{%- assign live = posts | where_exp: "p", "p.preview != true" -%}
+{%- assign soon = posts | where_exp: "p", "p.preview == true" | reverse -%}
+{%- if live.size > 0 or soon.size > 0 -%}
+<section class="wrap latest">
+{%- if live.size > 0 -%}<h2>{{ t.home.latest }}</h2>
+<div class="current">{% for post in live limit: 2 %}{% include card.html post=post latest=true %}{% endfor %}</div>{%- endif -%}
+{%- if soon.size > 0 -%}<div class="soon"><h3>{{ t.home.soon }}</h3>
+{%- for post in soon limit: 2 -%}{%- assign r = data.rooms | where: "key", post.categories[0] | first -%}
+<a data-room="{{ r.key }}" href="{{ post.url | relative_url }}"{% include preview-data.html post=post %}><span>{{ r.name }}</span>{{ post.title | escape }}{% include art/arrow.svg %}</a>
+{%- endfor -%}</div>{%- endif -%}
+</section>
+{%- endif -%}

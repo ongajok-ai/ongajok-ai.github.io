@@ -1,6 +1,7 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["photo-edit"] -%}
 {%- assign dir = '/assets/images/photo-edit-drift/' | relative_url -%}
 <figure class="pe pe-fig pe-three">
-<div><img src="{{ dir }}same-00.jpg" width="640" height="640" loading="lazy" alt="처음 사진. 카페에 앉은 짧은 머리의 인물이 회색 티셔츠를 입고 있다."><img src="{{ dir }}cheek-00.jpg" width="260" height="260" loading="lazy" alt="처음 사진의 볼 확대. 피부색이 고르다."><p><b>처음 사진</b>고치기 전이에요</p></div>
-<div><img src="{{ dir }}chain-10.jpg" width="640" height="640" loading="lazy" alt="이어서 열 번 고친 사진. 같은 인물이 안경과 베이지색 재킷을 걸쳤고 얼굴이 조금 붉다."><img src="{{ dir }}chain-10-cheek.jpg" width="260" height="260" loading="lazy" alt="이어서 열 번 고친 사진의 볼 확대. 붉은 얼룩과 가는 줄무늬가 보인다."><p><b>이어서 열 번</b>볼이 붉고 가는 줄무늬가 보여요</p></div>
-<div class="good"><img src="{{ dir }}once-1.jpg" width="640" height="640" loading="lazy" alt="처음 사진에서 한 번에 고친 사진. 같은 인물이 안경과 베이지색 재킷을 걸쳤다."><img src="{{ dir }}once-1-cheek.jpg" width="260" height="260" loading="lazy" alt="한 번에 고친 사진의 볼 확대. 처음 사진과 피부색이 비슷하고 줄무늬가 보이지 않는다."><p><b>처음에서 한 번에</b>처음 피부색에 가까워요</p></div>
-<figcaption>직접 시험 · Nano Banana 3, AI로 만든 가상의 인물. 한 번에 고치기는 세 장을 만들었고 그중 첫 번째예요. 사진은 자르고 크기만 바꿨어요.</figcaption></figure>
+<div><img src="{{ dir }}same-00.jpg" width="640" height="640" loading="lazy" alt="{{ t.three.first_alt }}"><img src="{{ dir }}cheek-00.jpg" width="260" height="260" loading="lazy" alt="{{ t.three.first_cheek }}"><p>{{ t.three.first }}</p></div>
+<div><img src="{{ dir }}chain-10.jpg" width="640" height="640" loading="lazy" alt="{{ t.three.chain_alt }}"><img src="{{ dir }}chain-10-cheek.jpg" width="260" height="260" loading="lazy" alt="{{ t.three.chain_cheek }}"><p>{{ t.three.chain }}</p></div>
+<div class="good"><img src="{{ dir }}once-1.jpg" width="640" height="640" loading="lazy" alt="{{ t.three.once_alt }}"><img src="{{ dir }}once-1-cheek.jpg" width="260" height="260" loading="lazy" alt="{{ t.three.once_cheek }}"><p>{{ t.three.once }}</p></div>
+<figcaption>{{ t.three.cap }}</figcaption></figure>

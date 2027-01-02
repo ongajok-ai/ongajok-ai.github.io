@@ -1,7 +1,8 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["photo-edit"] -%}
 <figure class="pe pe-fig pe-redraw">
-<div class="pe-way"><p><b>이럴 것 같지만</b>옷 칸만 떼어 내고 바꿔 끼우기</p>
-<div class="pe-steps"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>처음 사진</span></div>{% include art/arrow.svg %}<div class="pe-photo cut">{% include photo-edit/pixel.html patch=true %}<span>옷 조각만</span></div>{% include art/arrow.svg %}<div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" %}<span>옷만 다른 사진</span></div></div></div>
-<div class="pe-way real"><p><b>이렇게 하는 AI가 많아요</b>보고, 빈 종이에 모든 칸을 다시 그리기</p>
-<div class="pe-steps"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>처음 사진</span></div>{% include art/arrow.svg %}<div class="pe-photo half">{% include photo-edit/pixel.html shirt="#4f86d9" draw=58 %}<img src="{{ '/assets/art/friends/cc-look.svg' | relative_url }}" width="124" height="125" alt=""><span>통째로 새로</span></div>{% include art/arrow.svg %}<div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" new=6 %}<span>새로 그린 사진</span></div></div></div>
-<p class="pe-key"><span><i class="new"></i>다시 그리다 조금 어긋난 칸</span></p>
-<figcaption>이해를 돕는 그림이에요. 실제 AI는 칸을 이렇게 크게 나누지 않고, 바꿀 곳만 골라 고치는 도구도 있어요.</figcaption></figure>
+<div class="pe-way"><p>{{ t.redraw.think }}</p>
+<div class="pe-steps"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>{{ t.original }}</span></div>{% include art/arrow.svg %}<div class="pe-photo cut">{% include photo-edit/pixel.html patch=true %}<span>{{ t.redraw.piece }}</span></div>{% include art/arrow.svg %}<div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" %}<span>{{ t.redraw.swapped }}</span></div></div></div>
+<div class="pe-way real"><p>{{ t.redraw.real }}</p>
+<div class="pe-steps"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>{{ t.original }}</span></div>{% include art/arrow.svg %}<div class="pe-photo half">{% include photo-edit/pixel.html shirt="#4f86d9" draw=58 %}<img src="{{ '/assets/art/friends/cc-look.svg' | relative_url }}" width="124" height="125" alt=""><span>{{ t.redraw.whole }}</span></div>{% include art/arrow.svg %}<div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" new=6 %}<span>{{ t.redraw.redrawn }}</span></div></div></div>
+<p class="pe-key"><span><i class="new"></i>{{ t.redraw.key }}</span></p>
+<figcaption>{{ t.redraw.cap }}</figcaption></figure>

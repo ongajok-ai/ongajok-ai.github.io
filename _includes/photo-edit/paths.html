@@ -1,14 +1,15 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["photo-edit"] -%}
 <figure class="pe pe-fig pe-paths">
-<div class="pe-from"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>처음 사진</span></div></div>
+<div class="pe-from"><div class="pe-photo">{% include photo-edit/pixel.html %}<span>{{ t.original }}</span></div></div>
 <svg class="pe-fork" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 14 25 6 25 20M50 0C50 14 75 6 75 20"/></svg>
 <div class="pe-lanes">
-<div class="pe-lane"><b class="pe-name">이어서 고치기</b>
-<p class="pe-memo">파란 셔츠로</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" new=5 %}</div>
-<p class="pe-memo">하얀 벽으로</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" old=5 new=5 %}</div>
-<p class="pe-memo">안경도</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" glasses=true old=10 new=5 %}</div>
-<p class="pe-end"><strong>세 번</strong> 다시 그려서<br>실수도 세 번 쌓여요</p></div>
-<div class="pe-lane good"><b class="pe-name">처음 사진에서 <span>한 번에</span></b>
-<p class="pe-memo">파란 셔츠로<br>하얀 벽으로<br>안경도</p><div class="pe-long" aria-hidden="true"></div><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" glasses=true new=5 %}</div>
-<p class="pe-end"><strong>한 번만</strong> 다시 그려서<br>실수도 한 번뿐이에요</p></div>
+<div class="pe-lane"><b class="pe-name">{{ t.paths.chain }}</b>
+<p class="pe-memo">{{ t.paths.shirt }}</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" new=5 %}</div>
+<p class="pe-memo">{{ t.paths.wall }}</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" old=5 new=5 %}</div>
+<p class="pe-memo">{{ t.paths.glasses }}</p><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" glasses=true old=10 new=5 %}</div>
+<p class="pe-end">{{ t.paths.chain_end }}</p></div>
+<div class="pe-lane good"><b class="pe-name">{{ t.paths.once }}</b>
+<p class="pe-memo">{{ t.paths.shirt }}<br>{{ t.paths.wall }}<br>{{ t.paths.glasses }}</p><div class="pe-long" aria-hidden="true"></div><div class="pe-photo">{% include photo-edit/pixel.html shirt="#4f86d9" wall="#f7f4ec" glasses=true new=5 %}</div>
+<p class="pe-end">{{ t.paths.once_end }}</p></div>
 </div>
-<figcaption>이해를 돕는 그림이에요. 한 번에 고쳐도 조금은 달라질 수 있어요.</figcaption></figure>
+<figcaption>{{ t.paths.cap }}</figcaption></figure>

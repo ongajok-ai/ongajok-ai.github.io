@@ -23,11 +23,12 @@ docs.each do |file, doc|
   name = file.delete_prefix(root)
   bad = ->(message) { errors << "#{name}: #{message}" }
 
-  bad["lang이 ko가 아님"] unless doc.at("html")["lang"] == "ko"
+  lang = name.start_with?("/en/") ? "en" : "ko"
+  bad["lang이 #{lang}가 아님"] unless doc.at("html")["lang"] == lang
   bad["h1이 하나가 아님"] unless doc.css("h1").size == 1
   { "title" => "제목", "meta[name=description][content]" => "설명", "link[rel=canonical]" => "canonical",
     "meta[property='og:image']" => "공유 이미지" }.each { |css, label| bad["#{label} 없음"] unless doc.at(css) }
-  bad["주소의 방을 알 수 없음. category를 확인하세요"] if doc.at("article") && !rooms.include?(name.split("/")[1])
+  bad["주소의 방을 알 수 없음. category를 확인하세요"] if doc.at("article") && !rooms.include?(name.delete_prefix("/en").split("/")[1])
 
   ids = doc.css("[id]").map { |e| e["id"] }
   bad["겹친 id: #{ids.tally.select { |_, n| n > 1 }.keys}"] if ids.uniq.size != ids.size
@@ -50,6 +51,39 @@ docs.each do |file, doc|
       bad["알 수 없는 주소 #{url.inspect}"]
     end
   end
+end
+
+# 한국어와 영어의 짝: 언어 단추, hreflang, 영어 화면의 정보와 남은 한글
+address = ->(name) { name.sub(/index\.html\z/, "") }
+languages = docs.to_h do |file, doc|
+  [file.delete_prefix(root), doc.css("link[rel=alternate][hreflang]").map { |e| [e["hreflang"], e["href"]] }]
+end
+in_sitemap = File.read(File.join(root, "sitemap.xml")).scan(%r{<loc>(.+?)</loc>}).flatten
+docs.each do |file, doc|
+  name = file.delete_prefix(root)
+  bad = ->(message) { errors << "#{name}: #{message}" }
+  english = name.start_with?("/en/")
+  ko, en = english ? [name.delete_prefix("/en"), name] : [name, "/en#{name}"]
+  twin = languages.key?(english ? ko : en)
+  hidden = [ko, en].any? { |n| docs[root + n]&.at("meta[name=robots][content=noindex]") }
+
+  want = twin && !hidden ? [["ko", ko], ["en", en], ["x-default", ko]].map { |l, n| [l, host + address[n]] } : []
+  bad["hreflang이 짝과 맞지 않음: #{languages[name]}"] unless languages[name] == want
+
+  buttons = doc.css(".lang a").map { |a| [a["lang"], a["hreflang"], a["href"], a["aria-current"]] }
+  links = { "ko" => english && !twin ? "/" : address[ko], "en" => !english && !twin ? "/en/" : address[en] }
+  bad["언어 단추가 짝과 맞지 않음: #{buttons}"] unless buttons == links.map { |l, url| [l, l, url, (l == "en") == english ? "true" : nil] }
+
+  next unless english
+  bad["한국어 짝이 없음. _posts의 파일 이름과 category를 확인하세요"] unless twin
+  bad["canonical이 자기 주소가 아님"] unless doc.at("link[rel=canonical]")&.[]("href") == host + address[name]
+  { "og:locale" => "en_US", "og:site_name" => "Whole Family AI" }.each do |key, value|
+    bad["#{key}가 #{value}가 아님"] unless doc.at("meta[property='#{key}']")&.[]("content") == value
+  end
+  bad["sitemap.xml에 없음"] unless doc.at("meta[name=robots][content=noindex]") || in_sitemap.include?(host + address[name])
+  doc.css(".lang a[lang=ko]").each { |a| a.content = "" }
+  left = doc.to_html.scan(/[^<>"\n]{0,20}[ㄱ-ㅎㅏ-ㅣ가-힣][^<>"\n]{0,20}/)
+  bad["한글이 남음: #{left.first(5)}"] if left.any?
 end
 
 Dir.glob("#{root}/**/*.css").each do |file|

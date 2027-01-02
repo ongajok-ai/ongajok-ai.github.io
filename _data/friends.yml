@@ -1,4 +1,8 @@
-든든이: { id: dd, bubble: "#e1e8f6" }
-다정이: { id: dj, bubble: "#ffdfc3" }
-궁금이: { id: gg, bubble: "#ffe698" }
-척척이: { id: cc, bubble: "#c2eee5" }
+든든이: &dd { id: dd, bubble: "#e1e8f6" }
+다정이: &dj { id: dj, bubble: "#ffdfc3" }
+궁금이: &gg { id: gg, bubble: "#ffe698" }
+척척이: &cc { id: cc, bubble: "#c2eee5" }
+Steady: *dd
+Sunny: *dj
+Curio: *gg
+Snappy: *cc

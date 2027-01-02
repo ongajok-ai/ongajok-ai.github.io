@@ -1,5 +1,10 @@
 // 글과 링크는 이 파일 없이도 모두 보인다. 여기서는 누르는 놀이와 영상, 예고 창만 다룬다.
 const $ = s => document.querySelector(s)
+// 바꿔 쓰는 말. 한국어와 영어의 자리를 같게 둔다. 처음부터 보이는 말은 _data/text.yml과 _data/en/text.yml에 있다.
+const T = {
+  ko: { close: '닫기', preview: '아직 본문이 없는 예고 글이에요.', copied: '주소를 복사했어요.', failed: '공유하지 못했어요. 주소창의 주소를 복사해 주세요.' },
+  en: { close: 'Close', preview: 'This is a preview. The full post isn’t up yet.', copied: 'Link copied.', failed: 'Sharing didn’t work. Please copy the link from your address bar.' }
+}[document.documentElement.lang]
 
 function playVideo(link) {
   const frame = document.createElement('iframe')
@@ -20,14 +25,14 @@ function openPreview(link) {
   if (!modal) {
     modal = document.createElement('dialog')
     modal.setAttribute('aria-labelledby', 'previewTitle')
-    modal.innerHTML = '<span class="cover"><img width="480" height="260" alt=""></span><h2 id="previewTitle"></h2><p></p><small></small><form method="dialog"><button class="cta">닫기</button></form>'
+    modal.innerHTML = '<span class="cover"><img width="480" height="260" alt=""></span><h2 id="previewTitle"></h2><p></p><small></small><form method="dialog"><button class="cta">' + T.close + '</button></form>'
     document.body.append(modal)
   }
   const { cover, title, text, date } = link.dataset
   modal.querySelector('img').src = cover
   modal.querySelector('h2').textContent = title
   modal.querySelector('p').textContent = text
-  modal.querySelector('small').textContent = date + ' · 아직 본문이 없는 예고 글이에요.'
+  modal.querySelector('small').textContent = date + ' · ' + T.preview
   modal.showModal()
 }
 
@@ -42,7 +47,7 @@ document.addEventListener('click', event => {
   video ? playVideo(video) : openPreview(preview)
 })
 
-// 다리 세기
+// 다리 세기. 아직 한국어 글에서만 쓴다
 document.querySelectorAll('.counting').forEach(game => {
   const paws = [...game.querySelectorAll('.paw')]
   const state = game.querySelector('.countState'), restart = game.querySelector('.restart')
@@ -99,9 +104,9 @@ document.querySelectorAll('.share').forEach(box => {
     }
     try {
       await navigator.clipboard.writeText(url)
-      status.textContent = '주소를 복사했어요.'
+      status.textContent = T.copied
     } catch {
-      status.textContent = '공유하지 못했어요. 주소창의 주소를 복사해 주세요.'
+      status.textContent = T.failed
     }
   })
 })

@@ -76,6 +76,41 @@ front matter에 `play: true`를 써야 `play.css`와 `play.js`가 함께 나온�
 
 방 이름과 빈 화면 문구는 `_data/rooms.yml`에 있다.
 
+## 한국어와 영어를 한 벌로 쓰기
+
+영어 화면은 `/en/` 아래에 있고 주소의 나머지는 한국어와 같다(`/trends/x/`와 `/en/trends/x/`). 주소가 같으면 짝으로 보고 언어 단추, hreflang, 사이트맵을 알아서 잇는다. 따로 적을 것은 없다. 영어 글이 아직 없으면 한국어 글의 English 단추는 영어 첫 화면으로 간다.
+
+1. 한국어 글을 `_posts/2027-01-05-short-name.md`에 쓴다.
+2. 영어 글을 `_en/<방>/short-name.md`에 쓴다. 파일 이름에 날짜를 붙이지 않고, 한국어 글과 이름을 똑같이 한다. 번역하지 말고 미국 부모에게 말하듯 새로 쓰되 사실, 숫자, 한계, 출처는 한국어 글과 같게 한다.
+
+```yaml
+---
+title: Post title
+description: One line for lists and search
+date: 2027-01-05                  # 꼭 쓴다. 한국어 글과 같은 날
+category: parents                 # 폴더 이름과 같게
+topic: Family rules
+cover: /assets/images/en/short-name.jpg
+image: /assets/images/en/short-name-share.jpg
+---
+```
+
+나머지 값은 한국어 글과 같다. `title_parts`는 영어에 필요 없고, `video`는 영어 영상이 있을 때만 쓴다. `talk.html`의 `who`는 Steady(든든이), Sunny(다정이), Curio(궁금이), Snappy(척척이)다.
+
+문구는 한국어와 영어 파일의 같은 자리에 둔다. 한쪽에 줄을 더하면 다른 쪽에도 더한다.
+
+| 무엇 | 한국어 | 영어 |
+|---|---|---|
+| 메뉴, 바닥글, 공유 같은 공통 문구 | `_data/text.yml` | `_data/en/text.yml` |
+| 방 이름과 빈 화면 | `_data/rooms.yml` | `_data/en/rooms.yml` |
+| 그림과 놀이에 처음부터 보이는 글, 대체 글 | `_data/<놀이>.yml` | `_data/en/<놀이>.yml` |
+| 누른 뒤 바뀌는 말 | `assets/js/<놀이>.js` 맨 위 `T.ko` | 같은 파일의 `T.en` |
+| 글자가 든 그림, 공유 그림(1200×630) | `assets/images/` | `assets/images/en/` |
+
+- 그림 파일(`_includes/`)은 언어마다 복사하지 않는다. 첫 줄에 `{%- assign data = site.data[page.lang] | default: site.data -%}`를 쓰고 `data["<놀이>"]`에서 문구를 꺼낸다. 조사값이나 단가 같은 숫자는 그림 파일에 한 번만 둔다.
+- 다음 말 놀이(`play/`)와 `count-cat.html`은 아직 한국어만 된다. 영어 글을 쓸 때 문장과 점수는 `_data/play.yml`과 같은 모양으로 `_data/en/play.yml`에, `_includes/play/`에 적힌 문구는 두 `play.yml`에, 누른 뒤의 말은 `play.js`의 `T`에 둔다. 글자가 길어 360px에서 잘리지 않는지 꼭 띄워 본다.
+- `script/check.rb`는 영어 화면에 남은 한글, `lang`, 언어 단추와 hreflang의 짝, canonical, 사이트맵을 본다. 영어 글만 있고 한국어 짝이 없으면 막고, 한국어 글만 있으면 통과한다. 그래서 한국어를 먼저 올리고 영어를 나중에 올려도 된다.
+
 ## 로컬 미리보기
 
 Ruby 3.3이 필요하다(GitHub Pages와 같은 버전. Ruby 4에서는 설치되지 않는다). 도구는 이 폴더의 `vendor/`에만 설치한다.

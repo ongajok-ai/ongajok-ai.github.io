@@ -1,4 +1,5 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}
 {%- assign questions = include.list | split: "|" -%}
-<section class="ask"><h2>집에서 해 보는 질문</h2><ul>
+<section class="ask"><h2>{{ data.text.post.questions }}</h2><ul>
 {%- for q in questions -%}<li>{% if page.categories[0] == "kids" %}{{ q | strip }}{% else %}<label><input type="checkbox">{{ q | strip }}</label>{% endif %}</li>{%- endfor -%}
 </ul></section>

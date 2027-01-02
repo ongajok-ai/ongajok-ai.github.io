@@ -9,11 +9,16 @@ theme: null
 permalink: /:categories/:title/
 future: true # 예고 글은 앞날의 날짜를 쓴다
 
+# 영어 글. _en/trends/이름.md는 /en/trends/이름/이 된다. site.posts에 섞이지 않는다.
+collections:
+  en:
+    output: true
+    permalink: /en/:path/
+
 plugins:
   - jekyll-seo-tag
 
 youtube: https://www.youtube.com/@ongajok_ai
-instagram: https://www.instagram.com/ongajok_ai/
 # 방문 집계(GoatCounter)의 사이트 코드. 비우면 세지 않는다.
 goatcounter: ongajok-ai
 # 검색 등록 확인 표시. 지우면 등록이 풀린다.
@@ -33,6 +38,14 @@ defaults:
       image: { path: /assets/images/share.png, width: 1200, height: 630, alt: 온가족 AI. 부모도 아이도 쉽게 배우는 AI }
   - scope: { path: "", type: posts }
     values: { layout: post }
+  # 영어 화면(en/)과 영어 글(_en/)
+  - scope: { path: en }
+    values: &en
+      lang: en
+      locale: en_US
+      image: { path: /assets/images/en/share.png, alt: Whole Family AI. Easy AI for parents and kids }
+  - scope: { path: "", type: en }
+    values: { layout: post, <<: *en }
 
 exclude:
   - _design/

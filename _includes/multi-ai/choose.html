@@ -1,7 +1,8 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["multi-ai"] -%}
 <figure class="mx mx-fig"><div class="mx-tree">
-<div class="q"><b>틀리면 곤란한 일인가요?</b><span>돈, 건강, 계약</span></div><div class="yes">예{% include art/arrow.svg %}</div><div class="a"><div>{% include multi-ai/robot.html %}{% include multi-ai/robot.html who="other" %}</div><b>주력 + 한 번 더 확인</b><span>원래 자료까지 봐요</span></div>
-<div class="no">아니요{% include art/arrow.svg %}</div>
-<div class="q"><b>틀려도 보면 바로 알 수 있나요?</b><span>짧은 요약, 분류, 말투 바꾸기</span></div><div class="yes">예{% include art/arrow.svg %}</div><div class="a"><div>{% include multi-ai/robot.html who="light" %}</div><b>가벼운 AI</b><span>싸고 빠르게</span></div>
-<div class="no">아니요{% include art/arrow.svg %}</div>
-<div class="a wide"><div>{% include multi-ai/robot.html %}</div><b>주력 AI</b><span>가장 손에 익은 하나</span></div>
-</div><figcaption>온가족 AI가 제안하는 순서예요. 위에서부터 두 번만 물어보면 돼요.</figcaption></figure>
+<div class="q"><b>{{ t.choose.q1 }}</b><span>{{ t.choose.q1_eg }}</span></div><div class="yes">{{ t.yes }}{% include art/arrow.svg %}</div><div class="a"><div>{% include multi-ai/robot.html %}{% include multi-ai/robot.html who="other" %}</div><b>{{ t.choose.a1 }}</b><span>{{ t.choose.a1_tip }}</span></div>
+<div class="no">{{ t.no }}{% include art/arrow.svg %}</div>
+<div class="q"><b>{{ t.choose.q2 }}</b><span>{{ t.choose.q2_eg }}</span></div><div class="yes">{{ t.yes }}{% include art/arrow.svg %}</div><div class="a"><div>{% include multi-ai/robot.html who="light" %}</div><b>{{ t.light }}</b><span>{{ t.choose.a2_tip }}</span></div>
+<div class="no">{{ t.no }}{% include art/arrow.svg %}</div>
+<div class="a wide"><div>{% include multi-ai/robot.html %}</div><b>{{ t.main }}</b><span>{{ t.choose.a3_tip }}</span></div>
+</div><figcaption>{{ t.choose.cap }}</figcaption></figure>

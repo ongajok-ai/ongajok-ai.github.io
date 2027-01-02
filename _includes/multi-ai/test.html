@@ -1,8 +1,8 @@
-{%- assign eg = "회의 메모 줄이기,메일 답장 쓰기,표 정리하기,소개 글 다듬기,자료에서 답 찾기" | split: "," -%}
-<div class="mx mx-play mx-test"><h3><span>직접 재 보기</span>내 일로 보는 AI 시험지</h3>
-<table><caption class="sr">일마다 두 AI의 결과를 고치는 데 걸린 시간</caption><thead><tr><th scope="col">자주 하는 일</th><th scope="col">AI 1<small>고친 시간(분)</small></th><th scope="col">AI 2<small>고친 시간(분)</small></th></tr></thead><tbody>
-{%- for e in eg -%}<tr><td><input type="text" maxlength="40" aria-label="{{ forloop.index }}번째 일" placeholder="{{ e }}"></td><td><input type="number" min="0" max="999" step="0.1" inputmode="decimal" aria-label="{{ forloop.index }}번째 일, AI 1을 고친 시간(분)"></td><td><input type="number" min="0" max="999" step="0.1" inputmode="decimal" aria-label="{{ forloop.index }}번째 일, AI 2를 고친 시간(분)"></td></tr>{%- endfor -%}
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["multi-ai"] -%}
+<div class="mx mx-play mx-test"><h3><span>{{ t.test.tag }}</span>{{ t.test.title }}</h3>
+<table><caption class="sr">{{ t.test.caption }}</caption><thead><tr><th scope="col">{{ t.test.job }}</th><th scope="col">AI 1<small>{{ t.test.unit }}</small></th><th scope="col">AI 2<small>{{ t.test.unit }}</small></th></tr></thead><tbody>
+{%- for e in t.test.jobs -%}<tr><td><input type="text" maxlength="40" aria-label="{{ t.test.job_label | replace: "%s", forloop.index }}" placeholder="{{ e }}"></td><td><input type="number" min="0" max="999" step="0.1" inputmode="decimal" aria-label="{{ t.test.one_label | replace: "%s", forloop.index }}"></td><td><input type="number" min="0" max="999" step="0.1" inputmode="decimal" aria-label="{{ t.test.two_label | replace: "%s", forloop.index }}"></td></tr>{%- endfor -%}
 </tbody></table>
-<p class="mx-say jsonly" role="status">두 AI의 시간을 모두 적은 일부터 더해서 비교해 드려요.</p>
-<noscript><p class="mx-say">AI 1과 AI 2의 시간을 각각 더해서 비교해 보세요.</p></noscript><div class="mx-acts jsonly"><button type="button" class="cta mx-eg">예시로 채워 보기</button><button type="button" class="cta light mx-clear">모두 지우기</button></div>
-<p class="mx-cap">적은 내용은 어디에도 보내거나 저장하지 않아요. 화면을 닫으면 사라져요. 시간 차이가 큰 쪽의 20% 이하면 비슷하다고 봤어요.</p></div>
+<p class="mx-say jsonly" role="status">{{ t.test.say }}</p>
+<noscript><p class="mx-say">{{ t.test.nojs }}</p></noscript><div class="mx-acts jsonly"><button type="button" class="cta mx-eg">{{ t.test.fill }}</button><button type="button" class="cta light mx-clear">{{ t.test.clear }}</button></div>
+<p class="mx-cap">{{ t.test.cap }}</p></div>

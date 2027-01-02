@@ -1,0 +1,69 @@
+# 영어 화면의 공통 문구. 자리는 _data/text.yml과 같다.
+name: Whole Family AI
+root: /en
+home_label: Whole Family AI home
+skip: Skip to content
+menu: Main menu
+language: Language
+trends_long: AI
+about: About
+to_home: Home
+to_about: About us
+youtube: YouTube
+instagram: Instagram
+instagram_url: https://www.instagram.com/wholefamily_ai/
+new_tab: opens in a new tab
+date_long: "%B %-d, %Y"
+date_short: "%b %-d"
+
+home:
+  title: At home <span>with AI</span>
+  lead: Easy AI for parents and kids. <span>Pick a room to step inside.</span>
+  latest: New posts
+  soon: Coming next
+
+room:
+  list: Posts
+  older: Older posts
+  wait: While you wait, take a look at %s.
+  wait_link: Go to %s
+  about: who we are
+  about_link: About us
+
+post:
+  back: Back to %s
+  together: Read this with a grown-up
+  minutes: "%s min read"
+  play: Play video
+  cover: Cover
+  preview: Coming soon
+  preview_note: This is a preview. The full post isn’t up yet.
+  sources: Sources
+  source_link: Read the source
+  share: Share this post
+  series: Same story, different ages
+  next_preview: Coming next
+  next: Next post
+  previous: Previous post
+  says: "%s says:"
+  questions: Questions to try at home
+  privacy: [Name, School, Address, Face photos]
+  answer: Show the answer
+  answer_close: Hide the answer
+
+intro:
+  title: Meet Whole Family AI
+  lead: We help parents and kids learn about AI the easy way.<br>Curio asks, Snappy answers, and the whole family checks together.
+  family:
+    - { id: dd, name: Steady, role: Stays calm and looks out for safety and family rules., quote: “Want to check it together?” }
+    - { id: dj, name: Sunny, role: Asks the questions you were wondering about., quote: “What does that mean?” }
+    - { id: gg, name: Curio, role: Asks about everything and tries it right away., quote: “Really? Why?” }
+    - { id: cc, name: Snappy, role: Has a quick answer for everything but is sometimes wrong., quote: “I know this one! ...Probably?” }
+  facts: We check facts against official sources.
+  visits: We count visits to see which posts people read most. We don’t use cookies, and we don’t store names or IP addresses.
+
+lost:
+  title: We can’t find that page
+  lead: The address may have changed or been typed wrong.
+  ask: Want to look in another room?
+  tip: You can pick a room from the home page.

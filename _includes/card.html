@@ -1,6 +1,7 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}
 {%- assign key = include.post.categories[0] -%}
-{%- assign cardroom = site.data.rooms | where: "key", key | first -%}
+{%- assign cardroom = data.rooms | where: "key", key | first -%}
 {%- if include.latest -%}{%- assign named = false -%}{%- assign tag = cardroom.name -%}{%- else -%}{%- assign named = true -%}{%- assign tag = include.post.topic -%}{%- endif -%}
 <a class="read" data-room="{{ key }}" href="{{ include.post.url | relative_url }}"{% include preview-data.html post=include.post %}>
 {%- include cover.html post=include.post named=named -%}
-<span><span class="kicker"><span class="tag">{{ tag | escape }}</span><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-m월 %-d일" }}</time>{% if include.post.preview %}<small>예고</small>{% endif %}</span><span class="name{% if include.post.title_parts %} parts{% endif %}">{% include title.html post=include.post %}</span><span class="desc">{{ include.post.description | escape }}</span></span>{% include art/arrow.svg %}</a>
+<span><span class="kicker"><span class="tag">{{ tag | escape }}</span><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: data.text.date_short }}</time>{% if include.post.preview %}<small>{{ data.text.post.preview }}</small>{% endif %}</span><span class="name{% if include.post.title_parts %} parts{% endif %}">{% include title.html post=include.post %}</span><span class="desc">{{ include.post.description | escape }}</span></span>{% include art/arrow.svg %}</a>

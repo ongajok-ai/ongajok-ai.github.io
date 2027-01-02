@@ -1,0 +1,2 @@
+{%- comment -%} posts에 지금 언어의 글을 새 글부터 담는다. {%- endcomment -%}
+{%- assign posts = site.posts -%}{%- if page.lang == "en" -%}{%- assign posts = site.en | reverse -%}{%- endif -%}

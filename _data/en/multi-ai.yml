@@ -1,0 +1,93 @@
+# more-than-one-ai 영어 글의 그림과 놀이에 나오는 말. 자리는 _data/multi-ai.yml과 같다.
+light: Light AI
+main: Main AI
+check: Double-check
+"yes": "Yes"
+"no": "No"
+dollar: "$%s"
+
+tools:
+  tag: Tap to see
+  title: How many do I use each week?
+  legend: How many AI tools I use for work each week
+  names: ["0", "1", "2", 3–5, 6 or more]
+  alt: If 100 people stood for all the developers, 1 would use no AI tools, 20 would use one, 34 would use two, 40 would use three to five, and 5 would use six or more
+  say: Tap the number of tools you use.
+  cap: These are real survey results. We scaled the answers from 11,919 developers down to 100 people and rounded so they add up to 100.
+
+focus:
+  alt: Out of ten organizations, six put most of their usage on one model and four spread it across several
+  one: Six focus on one
+  many: Four spread it out
+  cap: Each bar is one organization, and each color is one model. The figure of about 60% comes from the report. How each bar is divided is just an example.
+
+coins:
+  step1: Text gets split into small pieces called tokens
+  bits: [Will, it, rain, later, this, evening, "?"]
+  alt: The question “Will it rain later this evening?” split into seven pieces
+  step2: The price for one million pieces is this different
+  cap: Each coin is $0.02. Prices are the average that OpenRouter users actually paid in November 2026. The way the sentence is split is an example. Every model splits text a little differently.
+
+choose:
+  q1: Would a mistake cause real trouble?
+  q1_eg: Money, health, contracts
+  a1: Main AI + double-check
+  a1_tip: Check the original source, too
+  q2: Could you spot a mistake right away?
+  q2_eg: Short summaries, sorting, changing the tone
+  a2_tip: Cheap and fast
+  a3_tip: The one you know best
+  cap: This is the order Whole Family AI suggests. Start at the top and ask just two questions.
+
+answers:
+  ask: How long can I keep a library book?
+  one: You can keep it for <mark>14 days</mark>.
+  two: You can keep it for <mark>7 days</mark>.
+  find: <b>We found a difference!</b> Now check your own library’s rules for the number of days.
+  cap: This is a made-up example. The point isn’t to pick which AI is right. It’s to find what you need to check. Even when two answers match, check the things that matter.
+
+sort:
+  tag: Sort it out
+  title: Who should do this job?
+  legend: Choose an AI for the job
+  ours: "Our pick: %s."
+  next: Next job
+  jobs:
+    - { best: light, job: Cut meeting notes down to three lines, why: "The original notes are right there, so you’d spot a mistake right away." }
+    - { best: check, job: Ask how often to give your child a medicine, why: "On health questions, two AIs can make the same mistake. Read the label and be sure to ask a pharmacist." }
+    - { best: main, job: Polish the intro for your shop together, why: "There’s no single right answer and you’ll go back and forth, so the AI you know best is easiest." }
+    - { best: light, job: Sort 200 reviews into praise and complaints, why: "It’s an easy job repeated many times. Check a few and you’ll know if it sorted them well." }
+    - { best: check, job: Find what to watch out for in an apartment lease, why: "Leave out names and addresses when you ask. Then check the lease itself and talk to an expert." }
+    - { best: main, job: Plan a three-day trip with your parents, why: "You have to weigh travel time, meals, and energy all at once. Check opening hours with each place yourself." }
+
+prompts:
+  tag: Copy and use
+  copy: Copy
+
+cascade:
+  tag: Slide to see
+  title: How many can you pass along and still save?
+  slide: Jobs the light AI passes to the main AI
+  out: 20 out of 100
+  first: First, all 100
+  again: Redo only <span class="mx-n">20</span>
+  split: Split the work
+  only: Main AI only
+  say: That’s $0.02 for the light AI plus $0.12 for the main AI. It costs about 77% less than using only the main AI.
+  cap: This assumes one million tokens of work split into 100 equal jobs. The prices, $0.02 and $0.59, are the real averages shown above. The cost of checking results isn’t included.
+
+test:
+  tag: Time it yourself
+  title: An AI test using your own work
+  caption: Time spent fixing each AI’s result for each job
+  job: A job I do often
+  unit: Minutes to fix
+  job_label: Job %s
+  one_label: "Job %s, minutes spent fixing AI 1"
+  two_label: "Job %s, minutes spent fixing AI 2"
+  jobs: [Meeting notes, Email replies, Messy tables, Short intros, Fact finding]
+  say: Fill in the times for both AIs on any job, and we’ll add them up and compare.
+  nojs: Add up the times for AI 1 and AI 2 and compare them.
+  fill: Fill in an example
+  clear: Clear all
+  cap: Nothing you type is sent or saved anywhere. It disappears when you close the page. We call the two close when the gap is 20% or less of the longer time.

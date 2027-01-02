@@ -1,0 +1,8 @@
+---
+layout: default
+---
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text -%}
+{% unless page.lang == "en" %}<script>if(location.pathname.startsWith('/en/'))location.replace('/en/404.html')</script>
+{% endunless %}<div class="wrap letter"><div class="headline"><h1>{{ t.lost.title }}</h1><p>{{ t.lost.lead }}</p></div>
+{% include art/lost.svg %}
+<div class="notice"><h2>{{ t.lost.ask }}</h2><p>{{ t.lost.tip }}</p><a class="cta" href="{{ t.root | append: '/' | relative_url }}">{{ t.to_home }} {% include art/arrow.svg %}</a></div></div>

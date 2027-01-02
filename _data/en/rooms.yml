@@ -1,0 +1,25 @@
+# 영어 화면의 방 이름과 문구. 자리와 순서는 _data/rooms.yml과 같다.
+- key: parents
+  place: Living room
+  sign: Parents
+  name: Parents
+  object: the Parents room
+  heading: The parents’ living room
+  lead: Ways to use AI safely with your kids.
+  empty: Our first post is on its way
+- key: kids
+  place: Playroom
+  sign: Kids
+  name: Kids
+  object: the Kids room
+  heading: The kids’ playroom
+  lead: Read with a grown-up, then try it yourself.
+  empty: Our first post is on its way
+- key: trends
+  place: Front door
+  sign: AI Trends
+  name: Trends
+  object: AI Trends
+  heading: Today in AI
+  lead: Easy AI news, right at the front door
+  empty: Our first story is on its way

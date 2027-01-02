@@ -1,10 +1,11 @@
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data["photo-edit"] -%}
 {%- assign dir = '/assets/images/photo-edit-drift/' | relative_url -%}
 {%- assign diffs = "0,0.5,0.9,1.0,1.4,1.6,1.7,1.9,2.1,2.2,2.5" | split: "," -%}
-<div class="pe pe-play pe-cheek" data-dir="{{ dir }}"><h3><span>밀어 보기</span>“그대로 다시 줘”를 열 번 하면?</h3>
-<div class="pe-seg jsonly" role="radiogroup" aria-label="보는 크기"><label><input type="radio" name="pe-view" value="cheek" autocomplete="off" checked><span>볼 확대</span></label><label><input type="radio" name="pe-view" value="same" autocomplete="off"><span>사진 전체</span></label></div>
-<div class="pe-duo"><figure><img src="{{ dir }}cheek-00.jpg" width="260" height="260" alt="처음 사진의 볼. 피부색이 고르다."><figcaption>처음 사진</figcaption></figure><figure><img class="pe-now" src="{{ dir }}cheek-10.jpg" width="260" height="260" alt="열 번째 사진의 볼. 처음보다 붉고 가는 가로 줄무늬가 보인다."><figcaption class="pe-when">10번째 사진</figcaption></figure></div>
-<div class="pe-graph" role="img" aria-label="사진마다 잰 피부색 차이. 처음 사진 0{% for d in diffs offset:1 %}, {{ forloop.index }}번째 {{ d }}{% endfor %}."><em>겨우 알아볼 차이</em>{%- for d in diffs -%}<i{% if forloop.last %} class="on"{% endif %} style="--v:{{ d }}" data-v="{{ d }}"><b>{{ d }}</b></i>{%- endfor -%}</div>
-<label class="pe-slide jsonly"><span class="sr">몇 번째 사진을 볼까요?</span><input type="range" min="0" max="10" value="10" autocomplete="off"></label>
-<div class="pe-ends jsonly" aria-hidden="true"><span>처음</span><span>열 번째</span></div>
-<p class="pe-say">10번째 사진은 피부색이 처음과 2.5만큼 달라요.</p>
-<p class="pe-cap">직접 시험 · Nano Banana 3, AI로 만든 가상의 인물. 막대는 두 볼과 이마의 평균색이 처음과 얼마나 다른지 잰 값이에요. 2~3이면 겨우 알아볼 만한 차이예요. 사진은 자르고 크기만 바꿨고, 색과 밝기는 고치지 않았어요.</p></div>
+<div class="pe pe-play pe-cheek" data-dir="{{ dir }}"><h3><span>{{ t.cheek.tag }}</span>{{ t.cheek.title }}</h3>
+<div class="pe-seg jsonly" role="radiogroup" aria-label="{{ t.cheek.size }}"><label><input type="radio" name="pe-view" value="cheek" autocomplete="off" checked><span>{{ t.cheek.close }}</span></label><label><input type="radio" name="pe-view" value="same" autocomplete="off"><span>{{ t.cheek.whole }}</span></label></div>
+<div class="pe-duo"><figure><img src="{{ dir }}cheek-00.jpg" width="260" height="260" alt="{{ t.cheek.first_alt }}"><figcaption>{{ t.original }}</figcaption></figure><figure><img class="pe-now" src="{{ dir }}cheek-10.jpg" width="260" height="260" alt="{{ t.cheek.last_alt }}"><figcaption class="pe-when">{{ t.number | replace: "%s", 10 }}</figcaption></figure></div>
+<div class="pe-graph" role="img" aria-label="{{ t.cheek.graph }}{% for d in diffs offset:1 %}, {{ t.cheek.graph_one | replace: "%s", forloop.index }} {{ d }}{% endfor %}."><em>{{ t.cheek.line }}</em>{%- for d in diffs -%}<i{% if forloop.last %} class="on"{% endif %} style="--v:{{ d }}" data-v="{{ d }}"><b>{{ d }}</b></i>{%- endfor -%}</div>
+<label class="pe-slide jsonly"><span class="sr">{{ t.cheek.slide }}</span><input type="range" min="0" max="10" value="10" autocomplete="off"></label>
+<div class="pe-ends jsonly" aria-hidden="true"><span>{{ t.cheek.from }}</span><span>{{ t.cheek.to }}</span></div>
+<p class="pe-say">{{ t.cheek.say }}</p>
+<p class="pe-cap">{{ t.cheek.cap }}</p></div>

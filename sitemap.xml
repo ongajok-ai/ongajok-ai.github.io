@@ -13,4 +13,8 @@ layout: null
 {%- for post in live %}
 <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
 {%- endfor %}
+{%- assign english = site.html_pages | where: "lang", "en" | concat: site.en -%}
+{%- for p in english %}{% if p.noindex != true and p.preview != true %}
+<url><loc>{{ p.url | absolute_url }}</loc>{% if p.date %}<lastmod>{{ p.last_modified_at | default: p.date | date_to_xmlschema }}</lastmod>{% endif %}</url>
+{%- endif %}{% endfor %}
 </urlset>

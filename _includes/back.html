@@ -1,1 +1,1 @@
-<a class="back" href="{{ include.room.key | prepend: '/' | append: '/' | relative_url }}">{% include art/back.svg %}{{ include.room.name }} 목록으로</a>
+{%- assign data = site.data[page.lang] | default: site.data -%}<a class="back" href="{{ include.room.key | prepend: '/' | prepend: data.text.root | append: '/' | relative_url }}">{% include art/back.svg %}{{ data.text.post.back | replace: "%s", include.room.name }}</a>

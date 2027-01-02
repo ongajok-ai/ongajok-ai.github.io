@@ -394,3 +394,23 @@ article .series li{list-style:none;margin:0;line-height:1.4}
 .series a:hover .arrow{transform:translateX(4px)}
 @media(max-width:740px){.series a{grid-template-columns:104px 1fr auto;gap:13px}.series .name{font-size:20px}}
 .source{margin-top:32px}
+
+/* 언어 선택. 휴대폰에서는 로고 옆에 두고 메뉴를 둘째 줄로 내린다 */
+.bar nav{margin-left:auto}
+.lang{display:flex;flex:none;margin-left:clamp(4px,1.4vw,20px)}
+.lang a{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 13px;border:2px solid;font-size:15px;font-weight:700;letter-spacing:0;white-space:nowrap}
+.lang a:first-child{border-radius:22px 0 0 22px;border-right:0}.lang a:last-child{border-radius:0 22px 22px 0;border-left:0}
+.lang a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lang a:not([aria-current]):hover{background:#ffe698}
+.lang a:focus-visible{position:relative;z-index:1}
+/* 영어는 낱말 중간에서 줄이 바뀌지 않게 */
+body:lang(en){overflow-wrap:break-word}
+@media(max-width:1000px){.logo:lang(en){font-size:25px}.bar nav:lang(en){gap:18px}.long:lang(en){display:none}}
+@media(max-width:740px){
+.bar>div{flex-wrap:wrap;height:auto;padding:7px 0 3px;gap:0 8px}
+.logo:lang(en){font-size:22px}
+.bar nav{order:1;width:100%;margin:0;justify-content:space-between;gap:4px;font-size:16px}
+.bar nav a{padding:0 6px}
+.lang a{font-size:14px;padding:0 11px}
+main{min-height:calc(100svh - 213px)}
+}

@@ -1,31 +1,33 @@
 ---
 layout: default
 ---
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text.post -%}
 {%- assign key = page.categories[0] -%}
-{%- assign room = site.data.rooms | where: "key", key | first -%}
+{%- assign room = data.rooms | where: "key", key | first -%}
 <article{% if key == "kids" %} class="game"{% endif %}>
 {% include back.html room=room %}
 <header><h1>{% include title.html post=page %}</h1><div class="meta">
-{%- if key == "kids" -%}어른과 함께 읽어요
-{%- else -%}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>{% if page.minutes %}　·　{{ page.minutes }}분이면 읽어요{% endif %}
+{%- if key == "kids" -%}{{ t.together }}
+{%- else -%}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: data.text.date_long }}</time>{% if page.minutes %}　·　{{ t.minutes | replace: "%s", page.minutes }}{% endif %}
 {%- endif -%}
 </div></header>
 {% if page.video and page.video != "" -%}
-<a class="movie" href="https://www.youtube.com/watch?v={{ page.video | url_encode }}" data-video="{{ page.video | url_encode }}"{% if page.shorts %} data-tall{% endif %} data-title="{{ page.title | escape }}" aria-label="영상 재생{% if page.cover_alt %}. 표지: {{ page.cover_alt | escape }}{% endif %}">{% include cover.html post=page named=true %}<span class="playIcon">{% include art/play.svg %}</span></a>
+<a class="movie" href="https://www.youtube.com/watch?v={{ page.video | url_encode }}" data-video="{{ page.video | url_encode }}"{% if page.shorts %} data-tall{% endif %} data-title="{{ page.title | escape }}" aria-label="{{ t.play }}{% if page.cover_alt %}. {{ t.cover }}: {{ page.cover_alt | escape }}{% endif %}">{% include cover.html post=page named=true %}<span class="playIcon">{% include art/play.svg %}</span></a>
 {%- elsif page.show_cover != false -%}
 {% include cover.html post=page named=true alt=page.cover_alt %}
 {%- endif %}
 <div class="body{% if page.steps %} steps{% endif %}">
-{% if page.preview %}<p>{{ page.description | escape }}</p><p class="comingsoon">{{ page.date | date: "%-m월 %-d일" }} · 아직 본문이 없는 예고 글이에요.</p>{% else %}{{ content }}{% endif %}
+{% if page.preview %}<p>{{ page.description | escape }}</p><p class="comingsoon">{{ page.date | date: data.text.date_short }} · {{ t.preview_note }}</p>{% else %}{{ content }}{% endif %}
 </div>
-{% if page.sources %}<section class="source"><h2>출처</h2>
-{%- for s in page.sources %}<div>{{ s.text | escape }}{% if s.url %}<br><a href="{{ s.url | escape }}" target="_blank" rel="noopener">{{ s.link | default: "원문 보기" | escape }} {% include art/external.svg %}<span class="sr">새 탭</span></a>{% endif %}</div>{% endfor -%}
+{% if page.sources %}<section class="source"><h2>{{ t.sources }}</h2>
+{%- for s in page.sources %}<div>{{ s.text | escape }}{% if s.url %}<br><a href="{{ s.url | escape }}" target="_blank" rel="noopener">{{ s.link | default: t.source_link | escape }} {% include art/external.svg %}<span class="sr">{{ data.text.new_tab }}</span></a>{% endif %}</div>{% endfor -%}
 </section>{% endif %}
 {% include share.html %}
 {% include series.html %}
 {% if key == "kids" %}{% include back.html room=room %}{% else %}
 {%- assign newer = nil -%}{%- assign older = nil -%}{%- assign found = false -%}
-{%- for p in site.categories[key] -%}
+{%- include posts.html -%}{%- assign posts = posts | where: "categories", key -%}
+{%- for p in posts -%}
 {%- if p.url == page.url -%}{%- assign found = true -%}
 {%- elsif found == false -%}{%- assign newer = p -%}
 {%- elsif older == nil and p.preview != true -%}{%- assign older = p -%}
@@ -33,6 +35,6 @@ layout: default
 {%- endfor -%}
 {%- assign next = newer | default: older -%}
 {%- if next %}
-<a class="next" href="{{ next.url | relative_url }}"{% include preview-data.html post=next %}><span><span class="meta">{% if next.preview %}다음 글 예고{% elsif newer %}다음 글{% else %}이전 글{% endif %}</span><strong>{{ next.title | escape }}</strong></span>{% include art/arrow.svg %}</a>
+<a class="next" href="{{ next.url | relative_url }}"{% include preview-data.html post=next %}><span><span class="meta">{% if next.preview %}{{ t.next_preview }}{% elsif newer %}{{ t.next }}{% else %}{{ t.previous }}{% endif %}</span><strong>{{ next.title | escape }}</strong></span>{% include art/arrow.svg %}</a>
 {%- endif %}{% endif %}
 </article>

@@ -1,0 +1,70 @@
+# 모든 화면이 함께 쓰는 문구. 영어는 _data/en/text.yml의 같은 자리에 쓴다.
+# %s에는 방 이름이나 숫자가 들어간다.
+name: 온가족 AI
+root: ""
+home_label: 온가족 AI 첫 화면
+skip: 본문으로 바로가기
+menu: 메인 메뉴
+language: 언어 선택
+trends_long: 오늘의 AI
+about: 소개
+to_home: 첫 화면으로
+to_about: 온가족 AI 소개
+youtube: 유튜브
+instagram: 인스타그램
+instagram_url: https://www.instagram.com/ongajok_ai/
+new_tab: 새 탭
+date_long: "%Y년 %-m월 %-d일"
+date_short: "%-m월 %-d일"
+
+home:
+  title: AI랑 <span>같이 사는</span> 집
+  lead: 부모도 아이도 쉽게 배우는 AI. <span>들어가고 싶은 방을 골라 보세요.</span>
+  latest: 새로 올라온 글
+  soon: 다음 글 예고
+
+room:
+  list: 글 목록
+  older: 지난 글
+  wait: 기다리는 동안 %s 먼저 읽어 보세요.
+  wait_link: "%s 보기"
+  about: 온가족 AI 소개를
+  about_link: 소개 보기
+
+post:
+  back: "%s 목록으로"
+  together: 어른과 함께 읽어요
+  minutes: "%s분이면 읽어요"
+  play: 영상 재생
+  cover: 표지
+  preview: 예고
+  preview_note: 아직 본문이 없는 예고 글이에요.
+  sources: 출처
+  source_link: 원문 보기
+  share: 이 글 공유하기
+  series: 같은 이야기, 다른 눈높이
+  next_preview: 다음 글 예고
+  next: 다음 글
+  previous: 이전 글
+  says: "%s의 말."
+  questions: 집에서 해 보는 질문
+  privacy: [이름, 학교, 주소, 얼굴 사진]
+  answer: 정답 보기
+  answer_close: 정답 접기
+
+intro:
+  title: 온가족 AI를 소개합니다
+  lead: 부모도 아이도 AI를 쉽게 배우도록 돕는 채널이에요.<br>궁금이가 묻고, 척척이가 답하면, 가족이 함께 확인해요.
+  family:
+    - { id: dd, name: 든든이, role: 차분하게 안전과 약속을 챙겨요., quote: “같이 확인해 볼까?” }
+    - { id: dj, name: 다정이, role: 모르는 건 대신 물어봐요., quote: “그게 무슨 뜻이야?” }
+    - { id: gg, name: 궁금이, role: 뭐든 묻고 바로 해 봐요., quote: “정말? 왜?” }
+    - { id: cc, name: 척척이, role: 척척 답하지만 가끔 틀려요., quote: “내가 알아! …아마도?” }
+  facts: 사실은 공식 자료로 확인해요.
+  visits: 어떤 글을 많이 보는지 알려고 방문 횟수를 세요. 쿠키는 쓰지 않고, 이름과 IP 주소는 저장하지 않아요.
+
+lost:
+  title: 찾는 페이지가 없어요
+  lead: 주소가 바뀌었거나 잘못 적혔을 수 있어요.
+  ask: 다른 방을 둘러볼까요?
+  tip: 첫 화면에서 가고 싶은 방을 고를 수 있어요.

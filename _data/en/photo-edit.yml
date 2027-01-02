@@ -1,0 +1,113 @@
+# photo-edit-drift 영어 글의 그림과 체험에 나오는 말. 자리는 _data/photo-edit.yml과 같다.
+original: Original
+number: "Photo #%s"
+times: "%sx"
+
+redraw:
+  think: <b>What we imagine</b>Take out just the shirt squares and swap in new ones
+  piece: Just the shirt
+  swapped: New shirt only
+  real: <b>What many AIs do</b>Look at the photo, then redraw every square on a blank page
+  whole: From scratch
+  redrawn: A redrawn photo
+  key: A square that came out a little wrong
+  cap: This picture is here to help explain the idea. Real AI doesn’t use squares this big, and some tools edit only the part you want to change.
+
+stack:
+  ask: “Give me the same photo back. Don’t change anything.”
+  names: [Original, "#1", "#2", "#3", "#4", "#10"]
+  new: New mistake
+  old: Mistake copied from the last picture
+  cap: This picture is here to help explain the idea. The AI treats old mistakes as if they were always part of the photo and copies them. Then it adds new ones.
+
+cheek:
+  tag: Slide to see
+  title: What if you ask for “the same photo” ten times?
+  size: View
+  close: Cheek close-up
+  whole: Whole photo
+  first_alt: The cheek in the original photo. The skin color is even.
+  last_alt: The cheek in photo 10. It is redder than the original, with thin horizontal stripes.
+  graph: Skin color difference measured in each photo. Original 0
+  graph_one: "photo %s:"
+  line: Barely noticeable
+  slide: Which photo do you want to see?
+  from: Original
+  to: "#10"
+  say: "In photo #10, the skin color is 2.5 away from the original."
+  cap: Our own test · Nano Banana 3, with a made-up person created by AI. The bars show how far the average color of both cheeks and the forehead is from the original. A difference of 2 to 3 is barely noticeable. We only cropped and resized the photos. We didn’t touch the color or brightness.
+
+paths:
+  chain: One after another
+  once: From the original, <span>all at once</span>
+  shirt: Blue shirt
+  wall: White wall
+  glasses: Glasses, too
+  chain_end: <strong>Redrawn 3 times,</strong><br>so mistakes pile up 3 times
+  once_end: <strong>Redrawn just once,</strong><br>so mistakes happen only once
+  cap: This picture is here to help explain the idea. Even a single edit can change things a little.
+
+three:
+  first: <b>Original</b>Before any edits
+  first_alt: The original photo. A person with short hair sits in a cafe wearing a gray T-shirt.
+  first_cheek: Close-up of the cheek in the original photo. The skin color is even.
+  chain: <b>10 edits in a row</b>The cheek is redder, with thin stripes
+  chain_alt: The photo after ten edits in a row. The same person wears glasses and a beige jacket, and the face is a little red.
+  chain_cheek: Close-up of the cheek after ten edits in a row. Red blotches and thin stripes are visible.
+  once: <b>All at once</b>Closer to the original skin color
+  once_alt: The original photo edited all at once. The same person wears glasses and a beige jacket.
+  once_cheek: Close-up of the cheek after editing all at once. The skin color is close to the original, with no visible stripes.
+  cap: Our own test · Nano Banana 3, with a made-up person created by AI. We made three all-at-once photos, and this is the first one. We only cropped and resized the photos.
+
+result:
+  title: How far from the original after ten edits?
+  test: Test
+  color: Skin color difference<small>0 means the same color</small>
+  noise: Fine texture<small>1x means same as original</small>
+  same: Same photo, 10 times<small>“Don’t change anything”</small>
+  chain: 10 edits in a row<small>One change at a time</small>
+  once: All at once<small>Same request, three photos</small>
+  range: "%a–%b"
+  cap: Bar lengths only compare the values within this table. The fine texture bars show only the increase over the original (1x), and the bar for the three photos shows the highest value.
+
+omit:
+  before: Edited so far
+  list: The new request
+  shirt: Blue shirt
+  glasses: Glasses
+  wall: White wall
+  miss: forgotten
+  after: The old wall is back!
+  cap: This picture is here to help explain the idea. The original photo still has the old wall, so it comes back if you don’t mention it.
+
+ask:
+  tag: Pick and build
+  title: A request for your own photo
+  when: When will you use this request?
+  one: Editing one thing
+  all: Going back to the original
+  change: One thing to change now
+  keep: What to keep
+  how: "%s: how to change it"
+  rows:
+    - { key: shirt, name: Clothes, eg: a blue shirt }
+    - { key: wall, name: Background, eg: a white wall }
+    - { key: glasses, name: Glasses, eg: round glasses }
+    - { key: light, name: Lighting, eg: a little brighter }
+    - { key: add, name: Add, eg: one green plant }
+    - { key: remove, name: Remove, eg: the cup in back }
+  keeps: [Face, Expression, Hairstyle, Pose, Clothes, Background, Lighting, Text]
+  one_text: |-
+    Change only the clothes to a blue shirt.
+    Keep the face, expression, hairstyle, pose, background, and lighting the same.
+    Don’t change anything else.
+  all_head: Going back to the original, all at once
+  all_text: |-
+    Make all of these changes to this photo at once.
+    - Clothes: a blue shirt
+    - Background: a white wall
+    - Glasses: round glasses
+    Keep the face, expression, hairstyle, pose, and lighting the same.
+    Don’t change anything I didn’t list.
+  copy: Copy
+  cap: Whole Family AI put these requests together from Google’s and OpenAI’s guides. Nothing you type is sent or saved anywhere.

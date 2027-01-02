@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text -%}
+<div class="wrap intro"><h1>{{ t.intro.title }}</h1><p>{{ t.intro.lead }}</p>
+<div class="family">
+{% for f in t.intro.family %}<section><img src="{{ '/assets/art/friends/about-' | relative_url }}{{ f.id }}.svg" width="200" height="200" alt=""><div><h2>{{ f.name }}</h2><p>{{ f.role }}</p><blockquote>{{ f.quote }}</blockquote></div></section>
+{% endfor %}</div>
+<aside>{{ t.intro.facts }}{% if site.goatcounter and site.goatcounter != "" %}<br>{{ t.intro.visits }}{% endif %}</aside></div>
