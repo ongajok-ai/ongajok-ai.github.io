@@ -1,0 +1,63 @@
+/* 「점수는 어떻게 다음 말이 될까」에만 쓰는 것. 수식 칸, 목차, 표, 논문 그림은 lab-photo-edit-drift.css를 그대로 함께 부른다.
+   같은 데이터는 끝까지 같은 색: 토큰 노랑, 임베딩 민트, 은닉 벡터 분홍, 점수와 확률 남색, 잘린 것 회색. */
+.nw{--tok:#ffe08a;--emb:#bfeae2;--hid:#f7b6c6;--bar:#33458f;--cut:#c9ccd6}
+.nw .lab-loop .pic{padding:8px}
+.nw-pic svg{width:100%;height:100%;stroke-width:1}
+.lab-loop .pic svg text{font:400 15px "Do Hyeon","Apple SD Gothic Neo",sans-serif;fill:var(--ink);stroke:none}
+.lab-loop .pic{--tok:#ffe08a;--emb:#bfeae2;--hid:#f7b6c6;--bar:#33458f;--cut:#c9ccd6}
+.nb{white-space:nowrap}
+.body .nw thead th{overflow-wrap:normal;word-break:keep-all}
+/* 토큰 조각 */
+.nw-toks{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0 0;list-style:none}
+.nw-toks li{margin:0;border:2px solid var(--ink);border-radius:9px;background:var(--tok);padding:3px 10px 5px;font-weight:700;text-align:center;line-height:1.3;font-size:17px}
+.nw-toks li.part{border-style:dashed;background:#fff7dc}
+.nw-toks small{display:block;font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.nw h4{font:400 20px/1.3 var(--display);margin:20px 0 0}.nw h4:first-child{margin-top:0}
+/* 막대: 이름, 막대, 숫자 */
+.nw-rows{list-style:none;padding:0;margin:10px 0 0}
+.nw-rows li{display:grid;grid-template-columns:112px 1fr 74px;gap:10px;align-items:center;margin:5px 0;font-size:16px;line-height:1.3;font-weight:700}
+.nw-rows li>span{overflow-wrap:anywhere}
+.nw-rows i{display:block;height:22px;position:relative}
+.nw-rows i:before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--w)*100%);min-width:2px;background:var(--c,var(--bar));border-radius:0 4px 4px 0}
+.nw-rows b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw-rows .etc{--c:repeating-linear-gradient(45deg,#8791b8 0 5px,#a9b1cf 5px 10px)}
+.nw-rows .cut{color:#646d86}.nw-rows .cut i:before{min-width:0}.nw-rows .cut b{font-weight:600}
+.nw-rows em{font-style:normal;font-size:14px;font-weight:600;color:var(--muted);display:block}
+/* 나란히 견주기 */
+.nw-two{display:grid;gap:22px 28px}
+.nw-two .nw-rows li{grid-template-columns:80px 1fr 76px;gap:8px}
+.nw-key+.nw-two{margin-top:16px}
+.nw .lab-plot u b{white-space:nowrap}
+.nw .lab-plot em:before{content:"";display:inline-block;width:14px;height:5px;margin-right:6px;vertical-align:4px;background:var(--same)}.nw .lab-plot em.vae:before{background:var(--vae)}.nw .lab-plot em.jpeg:before{background:var(--jpeg)}
+.nw-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;font-weight:700;margin-top:10px;padding:0;list-style:none}
+.body .nw-key li{margin:0;font-size:15px;line-height:1.5}
+.nw-key li:before{content:"";display:inline-block;width:15px;height:15px;margin-right:6px;background:var(--c);vertical-align:-2px;border-radius:3px}
+/* 두 줄이 한 짝: 위는 설명용 숫자, 아래는 잰 값 */
+.nw-pair li{margin:0}.nw-pair .toy{--c:#ffc94d;margin-top:9px}.nw-pair i{height:15px}
+/* 1등부터 차례로 선 막대와 자르는 자리 */
+.nw-hist{display:flex;align-items:end;gap:3px;height:118px;border-bottom:2px solid var(--ink);margin-top:12px}
+.nw-hist i{flex:1;height:calc(var(--w)*100%);min-height:2px;background:var(--bar);border-radius:2px 2px 0 0}
+.nw-hist i.cut{background:var(--cut)}
+.nw-lines{margin-top:10px;padding:0;list-style:none}
+.nw-lines li{display:grid;grid-template-columns:104px 1fr;gap:10px;font-weight:700;margin:3px 0;font-size:16px}
+.nw-lines li span:last-child{font-variant-numeric:tabular-nums}
+/* 뽑아 보기 */
+.nw-said{font-weight:700;background:var(--tok);border:2px solid var(--ink);border-radius:9px;padding:3px 12px}
+.nw-play .nw-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nw-play .nw-hole{border:2px dashed var(--ink);border-radius:9px;padding:3px 16px;font-weight:700;background:var(--card)}
+.nw-knobs{display:grid;gap:4px 22px;margin-top:10px}
+.nw-knobs label{display:block;font-weight:700;font-size:16px}
+.nw-knobs label span{display:flex;justify-content:space-between;gap:8px}
+.nw-knobs input{display:block;width:100%;height:46px;margin:0;accent-color:var(--ink);cursor:pointer;touch-action:pan-y}
+.nw-knobs input:focus-visible{outline:4px solid #075dc0;outline-offset:-4px;border-radius:8px}
+.nw-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nw-go button{min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--card);font-weight:700;font-size:17px}
+.nw-go button:first-child{background:var(--ink);color:#fff}
+.nw-tally{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.nw-tally li{margin:0;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:2px 11px;font-size:15px;font-weight:700}
+/* 이어 쓴 글 */
+.nw-text{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin-top:10px}
+.nw-text p{font-size:16px;line-height:1.7}.nw-text mark{background:#ffd3c4;color:inherit;border-radius:3px;padding:1px 2px}
+.nw-wave{position:relative;height:130px;margin:10px 8px 26px 34px;border-bottom:2px solid var(--ink)}
+@media(min-width:700px){.nw-two{grid-template-columns:1fr 1fr}.nw-three{grid-template-columns:repeat(3,1fr)}.nw-knobs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:740px){.nw-rows li{grid-template-columns:92px 1fr 66px;gap:7px;font-size:15px}.nw-lines li{font-size:15px;grid-template-columns:92px 1fr}.nw-toks li{font-size:16px;padding:3px 8px 5px}}
