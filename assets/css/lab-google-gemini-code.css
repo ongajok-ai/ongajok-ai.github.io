@@ -1,0 +1,44 @@
+/* 「다락 연구실: 코드와 가중치, 무엇이 새면 무엇이 달라질까」. 수식 칸, 목차, 그래프의 바탕은 lab-photo-edit-drift.css를 그대로 쓴다.
+   같은 것은 끝까지 같은 색: 코드 노랑, 가중치 빨강, 데이터 하늘, 토크나이저 민트, 안전장치 회색. */
+.lab{--w:#ffd5c6}
+.gg-lanes{display:grid;gap:16px}
+.lab-lane ul{margin:0;padding-left:20px}.body .lab-lane li{margin:6px 0}
+.gg-unknown{border-style:dashed}
+.body .gg-flow{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.body .gg-flow li{margin:0;border:2px solid var(--ink);border-radius:9px;padding:9px 12px;font-size:16px;line-height:1.35;font-weight:700;position:relative}
+.gg-flow small{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-top:2px}.gg-flow small:empty{display:none}
+.gg-flow li+li:before{content:"";position:absolute;left:28px;top:-23px;width:2.6px;height:20px;background:var(--ink)}
+.gg-flow li+li:after{content:"";position:absolute;left:24.5px;top:-13px;width:8px;height:8px;border:solid var(--ink);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.gg-sum li+li:not(:last-child):before{content:"+";width:auto;height:auto;background:none;font-size:24px;line-height:1;top:-24px}.gg-sum li+li:not(:last-child):after{display:none}
+.gg-flow .code{background:var(--text)}.gg-flow .weight{background:var(--w)}.gg-flow .data{background:var(--photo)}.gg-flow .tok{background:var(--latent)}.gg-flow .guard{background:var(--noise)}.gg-flow .both{background:linear-gradient(100deg,var(--text) 49.5%,var(--w) 50%)}
+.gg-w{background:var(--w);border-radius:5px;padding:0 7px}
+.body .lab .lab-cards tbody th{width:21%}
+.gg-can b:is(.y,.s,.n){display:block;font-size:16px}.gg-can .y:before{content:"○ "}.gg-can .s:before{content:"△ "}.gg-can .n:before{content:"× "}
+.gg-can .y{color:#136b60}.gg-can .s{color:#835200}.gg-can .n{color:#b53611}
+.lab-plot.gg-plot{margin:26px 4px 30px 40px}
+.gg-plot i.bar{width:11%;margin:0 0 0 -5.5%;top:auto;bottom:0;border-radius:3px 3px 0 0;box-shadow:none}
+.gg-plot em{transform:translate(-50%,-112%);font-size:14px!important}
+.gg-plot u b{white-space:nowrap}
+.body .lab .gg-says td:not(:last-child){white-space:nowrap;padding-right:18px}.body .lab .gg-says tbody th{width:auto;white-space:nowrap}
+.gg-pair{display:grid;gap:14px 30px}.gg-pair h4{font:400 21px/1.3 var(--display)}
+.lab code{font-size:15px;overflow-wrap:anywhere;white-space:normal}
+.lab .lab-bars+h4{margin-top:20px}
+/* 해 보기 */
+.gg-play .lab-seg{margin:0 0 8px}.gg-play legend{font-size:16px;font-weight:700;margin-bottom:7px;padding:0}
+.gg-play .lab-slide{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;margin-top:8px;font-size:16px;font-weight:700}
+.gg-play .lab-slide output{font:400 23px/1.2 var(--display)}
+.gg-range{grid-column:1/-1;display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:center}
+.gg-range button{height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--card);text-align:center;font-size:24px;font-weight:700;line-height:1}.gg-range button[aria-disabled=true]{opacity:.35;cursor:default}
+.gg-range button:focus-visible{outline:4px solid #075dc0;outline-offset:2px}
+.gg-out{display:grid;gap:14px;margin-top:20px}
+.gg-out section{border:2px solid var(--ink);border-radius:10px;padding:13px 15px;background:var(--w)}.gg-out .c{background:var(--text)}
+.gg-out h4{font:400 21px/1.3 var(--display);margin-bottom:4px}
+.gg-out dl{margin:0}.gg-out dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #1f2a5a30;padding:6px 0}
+.gg-out dt{font-weight:600}.gg-out dd{margin:0;text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.gg-gpus{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.gg-gpus i{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;background:var(--same)}
+.body ul.gg-note{margin:14px 0 0;padding-left:20px}
+.gg-play .lab-say{min-height:4.7em}
+@media(min-width:760px){.gg-two,.gg-pair,.gg-out{grid-template-columns:1fr 1fr}
+.body .gg-flow{display:flex;gap:26px}.body .gg-flow li{flex:1 1 0;padding:10px}
+.gg-flow li+li:before{left:-26px;top:calc(50% - 1px);width:22px;height:2.6px}.gg-flow li+li:after{left:-15px;top:calc(50% - 4.5px);transform:rotate(-45deg)}.gg-sum li+li:not(:last-child):before{left:-22px;top:calc(50% - 13px);width:auto;height:auto}}
+@media(max-width:740px){.body .lab .lab-cards tbody th{width:auto}.gg-gpus i{width:13px;height:13px}}

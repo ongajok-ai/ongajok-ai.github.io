@@ -1,0 +1,3 @@
+<figure class="lab lab-paper"><a href="{{ '/assets/images/lab/google-gemini-code/' | append: include.img | relative_url }}" aria-label="그림 크게 보기"><img src="{{ '/assets/images/lab/google-gemini-code/' | append: include.img | relative_url }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy" alt="{{ include.alt }}"></a>
+<ul class="look">{% assign looks = include.look | split: "|" %}{% for l in looks %}<li>{{ l | strip }}</li>{% endfor %}</ul>
+<figcaption>논문 원본 · {{ include.who }}, <a href="https://arxiv.org/abs/{{ include.id }}">{{ include.title }}</a>, {{ include.n }}. <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>. {{ include.change }} 누르면 크게 볼 수 있어요.</figcaption></figure>
