@@ -42,6 +42,11 @@
 .lab-row img{width:100%;border:2px solid var(--ink);border-radius:6px}
 .lab-row span{display:block;text-align:center;font-size:15px;font-weight:700;margin-top:5px;line-height:1.3}
 .lab-dir{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:8px}
+.lab-pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.lab-pairs b{display:block;font:400 21px/1.3 var(--display);margin-bottom:6px}
+.lab-pairs div div{display:grid;gap:8px}
+.lab-pairs span{font-size:15px;font-weight:700;text-align:center;line-height:1.5}
+.lab-pairs img{width:100%;border:2px solid var(--ink);border-radius:6px}
 /* 수식 */
 .lab-eq{border:2px solid var(--ink);border-radius:12px;margin:26px 0 30px;padding:18px 22px 16px;background:var(--card)}
 .lab-eq p{font-size:17px;line-height:1.65}
@@ -156,6 +161,7 @@ html:not(.js) .lab .jsonly{display:none}
 .lab-loop .do p>.lab-in{justify-content:center}
 }
 @media(max-width:740px){
+.lab-pairs{grid-template-columns:1fr}.lab-pairs div div{grid-template-columns:1fr 1fr}
 .lab :is(p,li,dd,dt),.lab-eq p{font-size:16px}
 .lab-fig{padding:18px 14px}.lab-play{padding:22px 14px 18px}.lab-play h3{font-size:23px}.lab-play h3 span{margin-top:-38px}
 .lab-eq{padding:16px 14px 13px}.lab-eq .lab-q{font-size:20px}
