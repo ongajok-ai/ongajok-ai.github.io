@@ -33,7 +33,7 @@ def read(im):
 def compare(a, b):
     """a: 처음, b: 나중. 색 차이 = 자리 평균색의 거리, 온 사진 = 화소마다 잰 거리의 평균"""
     d = b["mean"] - a["mean"]
-    return [np.linalg.norm(d), *d, b["fine"] / a["fine"], np.linalg.norm(b["lab"] - a["lab"], axis=-1).mean()]
+    return [np.linalg.norm(d), *d, b["fine"] / a["fine"] if a["fine"] else float("nan"), np.linalg.norm(b["lab"] - a["lab"], axis=-1).mean()]
 
 # ---- 한 바퀴 ----
 def jpeg_trip(quality):
@@ -67,7 +67,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("photo"); p.add_argument("--only", choices=["vae", "jpeg"])
     p.add_argument("--side", type=int, default=1024); p.add_argument("--times", type=int, default=10)
     p.add_argument("--vae", help="내려받아 둔 VAE 폴더"); p.add_argument("--threads", type=int, default=4); p.add_argument("--out", default="out")
-    a = p.parse_args(); im0 = start(a.photo, a.side); r0 = read(im0)
+    a = p.parse_args(); a.side % 16 and p.error("--side는 16의 배수로 적어 주세요"); im0 = start(a.photo, a.side); r0 = read(im0)
     out = pathlib.Path(a.out) / pathlib.Path(a.photo).stem; out.mkdir(parents=True, exist_ok=True); im0.save(out / "start.png")
     runs = {}
     if a.only != "vae": runs |= {f"jpeg{q}": jpeg_trip(q) for q in (100, 90, 75)}

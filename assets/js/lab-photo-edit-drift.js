@@ -19,7 +19,7 @@
       less.disabled = k === 0; more.disabled = k === 10
       const text = cards.map(c => `${c.dataset.name} ${data[c.dataset.key].de[k].toFixed(2)}`).join(', ')
       $('.lab-say').textContent = k ? `볼과 이마의 색 차이는 ${text}이에요.` : '세 갈래 모두 같은 사진에서 출발해요. 오른쪽으로 밀어 보세요.'
-      slide.setAttribute('aria-valuetext', k ? `${k}번 뒤. ${text}` : '처음 사진')
+      slide.setAttribute('aria-valuetext', k ? `${k}번 뒤` : '처음 사진')
     }
     const step = n => { slide.value = +slide.value + n; draw() }
     less.addEventListener('click', () => step(-1)); more.addEventListener('click', () => step(1))
