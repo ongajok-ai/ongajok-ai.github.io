@@ -1,0 +1,55 @@
+/* 「다락 연구실: 싼 모델에게 먼저 맡기면 얼마나 아낄까」. 수식 칸, 목차, 그래프의 바탕은 lab-photo-edit-drift.css를 그대로 쓴다.
+   같은 것은 끝까지 같은 색: 싼 모델 민트 네모, 비싼 모델 파랑 세모, 계단식 빨강 동그라미, 무작위 점선, 검사 노랑. */
+.lab{--small:#1f9e8f;--large:#4f86d9}
+.mo-road ol{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.body .mo-road li{margin:0;border:2px solid var(--ink);border-radius:9px;padding:9px 12px;font-size:16px;line-height:1.35;font-weight:700;position:relative}
+.mo-road li small{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-top:2px}
+.mo-road li+li:before{content:"";position:absolute;left:28px;top:-23px;width:2.6px;height:20px;background:var(--ink)}
+.mo-road li+li:after{content:"";position:absolute;left:24.5px;top:-13px;width:8px;height:8px;border:solid var(--ink);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.mo-road .ask{background:#fff}.mo-road .small{background:var(--latent)}.mo-road .large{background:var(--photo)}.mo-road .test{background:var(--text)}.mo-road .sum{background:var(--card);border-style:dashed}
+.lab .mo-road .who,.mo-road .who{font-size:16px;font-weight:700;margin:4px 0 9px}.mo-road ol+.who{margin-top:24px}
+.mo-road .lab-lane+.lab-lane{margin-top:16px}
+.mo-road h3+ol{margin-bottom:20px}
+/* 판정 네 칸 */
+.body .lab table.mo-four:not(.lab-cards) :is(td,th){white-space:normal;border:0;padding:12px;font-size:16px}
+.body .lab .mo-four{border-collapse:separate;border-spacing:6px}
+.body .lab .mo-four thead th:first-child{padding-left:0}.body .lab .mo-four tbody th{padding-left:0;width:24%}.body .lab .mo-four small{display:block;white-space:normal;font-size:14px;font-weight:600}
+.mo-four td{border-radius:9px!important;width:38%}.mo-four td b{display:block;font:400 28px/1.15 var(--display)}
+.mo-four .good{background:var(--latent)}.mo-four .waste{background:var(--text)}.mo-four .miss{background:#ffd5c6}
+/* 그래프 */
+.lab-plot.mo-plot{margin:12px 12px 30px 42px}
+.mo-plot .small,.mo-tab i.small{background:var(--small);border-radius:1px}
+.mo-plot i.large,.mo-tab i.large{background:var(--large);clip-path:polygon(50% 0,100% 100%,0 100%);width:16px;height:15px}.mo-plot i.large{margin:-9px -8px}
+.mo-plot em.small,.mo-plot em.large,.mo-plot em.same,.mo-plot em.rand{background:none;clip-path:none}
+.mo-plot em.small{color:#136b60}.mo-plot em.large{color:#2c5ba3}.mo-plot em.same{color:#b53611}
+.mo-plot u b{white-space:nowrap}.mo-three svg{z-index:1}.mo-plot em{left:auto}.mo-plot em.right{transform:translate(-100%,-50%)}
+.mo-plot i.pick{width:20px;height:20px;margin:-10px;border:3px solid var(--ink);z-index:1}
+.mo-plot i.seen{background:var(--ink)}.mo-plot i.end{background:var(--ink)}
+polyline.large{stroke:var(--large)}polyline.seen{stroke:var(--ink)}polyline.zero{stroke:#7c86a3}
+.mo-plot i.bar{width:9%;margin:0 0 0 -4.5%;top:auto;bottom:0;border-radius:3px 3px 0 0;background:var(--same);box-shadow:none}
+.mo-two,.mo-three{display:grid;gap:10px 26px}
+.mo-two h4,.mo-three h4{font:400 21px/1.3 var(--display);display:flex;justify-content:space-between;gap:8px}.mo-two h4 span,.mo-three h4 span{font:700 16px/1.7 "Pretendard Variable",sans-serif}
+.lab .mo-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;margin-bottom:10px}
+.mo-key b:before{content:"";display:inline-block;width:24px;border-top:3px solid var(--same);vertical-align:middle;margin-right:8px}.mo-key .seen:before{border-color:var(--ink)}.mo-key .rand:before{border-top:3px dashed var(--ink)}
+.lab .mo-forest p{display:grid;grid-template-columns:120px 1fr 62px;gap:10px;align-items:center;min-height:44px;font-size:16px}
+.mo-ci{position:relative;height:44px}.mo-ci u{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink)}
+.mo-ci i{position:absolute;top:22px}.mo-ci .ln{height:3px;margin-top:-1.5px;background:#7c86a3}
+.mo-ci i:not(.ln){width:16px;height:16px;margin:-8px;border-radius:50%;border:3px solid var(--ink);background:var(--card)}.mo-ci i.up{background:var(--small)}.mo-ci i.down{background:var(--same)}
+.mo-forest strong{text-align:right;font-variant-numeric:tabular-nums}.lab .mo-forest .ax{min-height:0}.mo-forest .ax span{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--muted)}
+.lab td small{font-size:15px;color:var(--muted);white-space:nowrap}.lab th small{font-size:15px;font-weight:600;color:var(--muted)}
+.lab-nums{margin-top:10px}
+/* 해 보기 */
+.mo-sliders{display:grid;gap:4px 28px}.mo-play .lab-slide{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;margin-top:6px;font-size:16px;font-weight:700}
+.mo-play .lab-slide output{font:400 23px/1.2 var(--display)}
+.mo-range{grid-column:1/-1;display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:center}
+.mo-range button{height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--card);text-align:center;font-size:24px;font-weight:700;line-height:1}.mo-range button:disabled{opacity:.35;cursor:default}
+.mo-out{display:grid;gap:8px 28px;margin-top:20px}.mo-play .lab-plot b{font-size:14px}.mo-play .lab-plot.mo-plot{margin-left:50px}
+.mo-tab{align-self:start}.mo-tab i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--same);margin-right:8px}.mo-tab i.rand{height:0;width:16px;border-radius:0;background:none;border-top:3px dashed var(--ink);vertical-align:middle;margin-left:-2px;margin-right:7px}
+.body .mo-tab .me :is(th,td){background:#ffe9e1}
+.body .mo-play ul.mo-judge{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.body .mo-judge li{margin:0;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;border-left:8px solid var(--small);background:var(--card);padding:9px 13px;border-radius:0 8px 8px 0;font-size:16px}
+.body .mo-judge li.no{border-left-color:var(--same)}.mo-judge b:after{content:" ○";color:#136b60}.mo-judge .no b:after{content:" ×";color:#b53611}
+@media(min-width:760px){.mo-two,.mo-sliders,.mo-out{grid-template-columns:1fr 1fr}.mo-three{grid-template-columns:repeat(3,1fr)}
+.mo-road ol{display:flex;gap:26px}.body .mo-road li{flex:1 1 0;padding:10px}.mo-road li.ask{flex:.62 1 0}
+.mo-road li+li:before{left:-26px;top:calc(50% - 1px);width:22px;height:2.6px}.mo-road li+li:after{left:-15px;top:calc(50% - 4.5px);transform:rotate(-45deg)}}
+@media(max-width:740px){.lab .mo-forest p{grid-template-columns:96px 1fr 50px;gap:6px;font-size:15px}.body .lab table.mo-four:not(.lab-cards) :is(td,th){padding:9px;font-size:15px}.body .lab .mo-four{border-spacing:4px;table-layout:fixed}.body .lab .mo-four tbody th{width:auto}.mo-four td b{font-size:24px}.mo-plot em{font-size:14px!important}}
