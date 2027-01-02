@@ -2,7 +2,7 @@
 title: AI 사진 편집, 오차는 어디서 생기고 어떻게 쌓일까
 title_parts: ["AI 사진 편집,", 오차는 어디서 생기고, 어떻게 쌓일까]
 description: 압축하고, 다시 그리고, 되돌리고, 저장하는 한 바퀴를 수식과 논문, 직접 한 시험으로 따라가요
-date: 2027-01-03
+date: 2027-01-02
 category: lab
 topic: 이미지 생성
 cover: /assets/images/lab-photo-edit-drift.jpg
