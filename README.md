@@ -10,7 +10,7 @@ Jekyll 블로그다. `main`에 올리면 GitHub Actions가 검사하고, 이상�
 ---
 title: 글 제목
 description: 목록과 검색에 나오는 한 줄 설명
-category: parents        # parents, kids, trends 가운데 하나. 꼭 쓴다
+category: parents        # parents, kids, trends, lab 가운데 하나. 꼭 쓴다
 topic: 가족 약속          # 목록의 작은 분류
 ---
 ```
@@ -29,6 +29,7 @@ topic: 가족 약속          # 목록의 작은 분류
 | `steps: true` | `##` 제목 앞에 01, 02 번호를 붙임 |
 | `title_parts: [앞말, 붙여 둘 말]` | 제목 줄이 바뀔 때 떨어지면 안 되는 묶음 |
 | `series: 짧은-영문` | 같은 소재의 글끼리 같은 값을 쓰면 글 끝에서 서로 이어진다. `series_label`(부모편, 학생편, 유아편)을 함께 쓴다 |
+| `easy: parents/이름` | 다락 연구실 글에만 쓴다. 이름이 다른 쉬운 글과 이을 때. 아래 「다락 연구실」 참고 |
 | `sources` | 출처 목록. 항목마다 `text`, `url`, `link`(링크 글자) |
 | `preview: true` | 예고 글. 본문 없이 제목, 설명, 앞날의 `date`만 쓴다. feed와 sitemap에는 빠진다 |
 | `image: /assets/images/파일.png` | 이 글만의 공유 이미지(1200×630) |
@@ -36,6 +37,17 @@ topic: 가족 약속          # 목록의 작은 분류
 - 날짜가 앞날이어도 올리는 즉시 보인다. 아직 공개하지 않을 글은 `_drafts/short-name.md`에 두고, front matter에 `date`를 쓴다.
 - `_drafts/`는 이 컴퓨터에만 둔다(`.gitignore`). 공개 저장소에 올리면 GitHub에서 읽을 수 있기 때문이다.
 - 초안을 공개할 때는 날짜를 붙여 `_posts/`로 옮긴다.
+
+## 다락 연구실
+
+원리와 수식, 논문과 시험까지 깊게 다루는 글을 두는 네 번째 방이다. 주소는 `/lab/`이고 `category: lab`을 쓴다.
+
+- 가족 독자가 어려운 글을 먼저 만나지 않게, 위쪽 메뉴와 첫 화면의 「새로 올라온 글」, 「다음 글 예고」에는 나오지 않는다. 첫 화면 지붕의 다락, 쉬운 글의 끝, 소개 화면에서 들어간다. feed와 사이트맵에는 들어간다.
+- 쉬운 글과 파일 이름을 똑같이 하면(`/trends/x/`와 `/lab/x/`) 두 글의 끝에 서로의 카드가 저절로 생긴다. 따로 적을 것은 없다.
+- 이름이 다르면 심화 글에 `easy: 방/이름`을 쓴다. 예: 다음 말 맞히기 부모편과 이으려면 `easy: parents/next-word-parents`. 쉬운 글은 고치지 않는다.
+- 아이편(`kids`)은 유아편과 학생편 모두 잇지 않는다. 심화 글의 `series`는 카드로 나오지 않는다.
+- `cover`를 비우면 `assets/art/covers/lab.svg`가 나온다.
+- 영어 방은 첫 영어 심화 글을 올릴 때 연다. 글은 `_en/lab/이름.md`에 쓰고(한국어 글에 `easy`가 있으면 같은 값을 쓴다), `lab/index.html`을 `en/lab/index.html`로 복사해 `title`과 `description`을 `_data/en/rooms.yml`의 `heading`과 `lead`로 바꾼다. 그러면 영어 첫 화면의 시계도 다락으로 바뀌고 언어 단추도 이어진다.
 
 ## 글 안에서 부르는 그림
 

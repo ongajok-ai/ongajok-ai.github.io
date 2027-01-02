@@ -1,4 +1,5 @@
-# 세 방의 이름과 문구. key는 글의 category, 주소와 같다.
+# 방의 이름과 문구. key는 글의 category, 주소와 같다.
+# lab은 첫 화면의 다락으로 들어가는 방이라 위쪽 메뉴와 세 방 그림에는 나오지 않는다.
 - key: parents
   place: 거실
   sign: 부모편
@@ -23,3 +24,11 @@
   heading: 오늘의 AI 트렌드
   lead: 현관에서 만나는 쉬운 AI 소식
   empty: 첫 소식을 가져오는 중이에요
+- key: lab
+  place: 다락
+  sign: 다락 연구실
+  name: 다락 연구실
+  object: 다락 연구실을
+  heading: 다락 연구실
+  lead: 쉬운 글에서 한 층 더 올라가, 원리와 수식, 논문과 시험까지 깊게 봐요.
+  empty: 첫 연구를 준비하는 중이에요

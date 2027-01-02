@@ -24,6 +24,7 @@ layout: default
 </section>{% endif %}
 {% include share.html %}
 {% include series.html %}
+{% include deeper.html %}
 {% if key == "kids" %}{% include back.html room=room %}{% else %}
 {%- assign newer = nil -%}{%- assign older = nil -%}{%- assign found = false -%}
 {%- include posts.html -%}{%- assign posts = posts | where: "categories", key -%}

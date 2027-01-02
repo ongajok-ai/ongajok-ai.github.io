@@ -6,7 +6,7 @@ require "yaml"
 
 root = File.expand_path(ARGV[0] || "_site")
 host = "https://ongajok-ai.github.io"
-rooms = %w[parents kids trends]
+rooms = %w[parents kids trends lab]
 errors = []
 pages = Dir.glob("#{root}/**/*.html")
 errors << "HTML이 없습니다: #{root}" if pages.empty?
@@ -84,6 +84,37 @@ docs.each do |file, doc|
   doc.css(".lang a[lang=ko]").each { |a| a.content = "" }
   left = doc.to_html.scan(/[^<>"\n]{0,20}[ㄱ-ㅎㅏ-ㅣ가-힣][^<>"\n]{0,20}/)
   bad["한글이 남음: #{left.first(5)}"] if left.any?
+end
+
+# 다락 연구실: 메뉴와 새 글 목록에는 없고, 첫 화면 다락과 같은 이름의 쉬운 글에서 들어간다
+docs.each do |file, doc|
+  name = file.delete_prefix(root)
+  bad = ->(message) { errors << "#{name}: #{message}" }
+  base = name.start_with?("/en/") ? "/en" : ""
+  lab = "#{base}/lab/"
+  links = ->(page, css) { page.css(css).map { |a| a["href"] } }
+  bad["위쪽 메뉴나 첫 화면의 글 목록에 다락 연구실이 들어감"] if links[doc, "nav a, .latest a"].any? { |url| url.start_with?(lab) }
+  if doc.at(".house") && links[doc, ".attic"] != (docs.key?("#{root}#{lab}index.html") ? [lab] : [])
+    bad["첫 화면의 다락이 #{lab} 화면이 있는지와 맞지 않음"]
+  end
+  next unless doc.at("article")
+
+  _, room, slug = name.delete_prefix("/en").split("/")
+  cards = links[doc, ".series a"]
+  bad["글 끝의 카드가 겹침: #{cards.tally.select { |_, n| n > 1 }.keys}"] if cards.uniq.size != cards.size
+  banned = { "kids" => lab, "lab" => "#{base}/kids/" }[room]
+  bad["아이편과 다락 연구실은 서로 잇지 않음. easy를 확인하세요"] if banned && cards.any? { |url| url.start_with?(banned) }
+  next if room == "kids"
+  (room == "lab" ? %w[parents trends] : %w[lab]).each do |other|
+    twin = docs["#{root}#{base}/#{other}/#{slug}/index.html"]
+    bad["같은 이름의 글 #{base}/#{other}/#{slug}/로 이어지지 않음"] if twin && !twin.at(".comingsoon") && !cards.include?("#{base}/#{other}/#{slug}/")
+  end
+  next unless room == "lab" && !doc.at(".comingsoon")
+  cards.each do |url|
+    easy = docs[resolve[url]]
+    bad["#{url}에서 이 글로 돌아오는 카드가 없음"] if easy && !links[easy, ".series a"].include?(address[name])
+  end
+  bad["sitemap.xml에 없음"] unless doc.at("meta[name=robots][content=noindex]") || in_sitemap.include?(host + address[name])
 end
 
 Dir.glob("#{root}/**/*.css").each do |file|

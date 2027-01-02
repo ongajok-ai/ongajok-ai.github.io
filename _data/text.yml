@@ -43,6 +43,8 @@ post:
   source_link: 원문 보기
   share: 이 글 공유하기
   series: 같은 이야기, 다른 눈높이
+  deeper: 더 깊이 알고 싶다면
+  easier: 쉬운 글로 먼저 읽고 싶다면
   next_preview: 다음 글 예고
   next: 다음 글
   previous: 이전 글
@@ -62,6 +64,7 @@ intro:
     - { id: cc, name: 척척이, role: 척척 답하지만 가끔 틀려요., quote: “내가 알아! …아마도?” }
   facts: 사실은 공식 자료로 확인해요.
   visits: 어떤 글을 많이 보는지 알려고 방문 횟수를 세요. 쿠키는 쓰지 않고, 이름과 IP 주소는 저장하지 않아요.
+  deeper: 원리와 논문까지 더 깊이 읽고 싶다면
 
 lost:
   title: 찾는 페이지가 없어요

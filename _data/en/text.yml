@@ -42,6 +42,8 @@ post:
   source_link: Read the source
   share: Share this post
   series: Same story, different ages
+  deeper: Want to go deeper?
+  easier: Want the easy version first?
   next_preview: Coming next
   next: Next post
   previous: Previous post
@@ -61,6 +63,7 @@ intro:
     - { id: cc, name: Snappy, role: Has a quick answer for everything but is sometimes wrong., quote: “I know this one! ...Probably?” }
   facts: We check facts against official sources.
   visits: We count visits to see which posts people read most. We don’t use cookies, and we don’t store names or IP addresses.
+  deeper: Want the math and the papers, too?
 
 lost:
   title: We can’t find that page

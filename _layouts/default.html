@@ -33,7 +33,7 @@
 <a class="skip" href="#main">{{ t.skip }}</a>
 <header class="bar"><div><a class="logo" href="{{ t.root | append: '/' | relative_url }}" aria-label="{{ t.home_label }}">{% include art/logo.svg %}{{ t.name }}</a>
 <nav aria-label="{{ t.menu }}">
-{%- for r in data.rooms -%}
+{%- for r in data.rooms -%}{%- if r.key == "lab" -%}{%- continue -%}{%- endif -%}
 <a href="{{ r.key | prepend: '/' | prepend: t.root | append: '/' | relative_url }}"{% if room == r.key %} aria-current="{% if page.room %}page{% else %}true{% endif %}"{% endif %}>{% if r.key == "trends" %}<span class="long">{{ t.trends_long }}&nbsp;</span>{% endif %}{{ r.name }}</a>
 {%- endfor -%}
 <a href="{{ '/about/' | prepend: t.root | relative_url }}"{% if ko == "/about/" %} aria-current="page"{% endif %}>{{ t.about }}</a></nav>

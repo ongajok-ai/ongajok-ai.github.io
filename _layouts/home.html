@@ -2,16 +2,22 @@
 layout: default
 ---
 {%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text -%}
+{%- comment -%} 그 언어의 /lab/ 화면이 있을 때만 지붕의 시계 자리에 다락 연구실로 가는 문을 낸다. {%- endcomment -%}
+{%- assign laburl = t.root | append: "/lab/" -%}{%- assign attic = site.html_pages | where: "url", laburl | first -%}
 <div class="neighborhood">{% include art/landscape.svg %}
 <div class="welcome"><h1>{% include art/rays.svg %}{{ t.home.title }}{% include art/rays.svg %}</h1><p>{{ t.home.lead }}</p></div>
-<div class="house"><div class="roof"><div class="wideroof">{% include art/roof-wide.svg %}</div><div class="tinyroof">{% include art/roof-small.svg %}</div></div>
+<div class="house"><div class="roof"><div class="wideroof">{% include art/roof-wide.svg %}</div><div class="tinyroof">{% include art/roof-small.svg %}</div>
+{%- if attic -%}{%- assign lab = data.rooms | where: "key", "lab" | first -%}
+<a class="attic" href="{{ laburl | relative_url }}">{% include art/attic.svg %}<b>{{ lab.sign }}{% include art/arrow.svg %}</b></a>
+{%- endif -%}</div>
 <div class="rooms">
-{%- for r in data.rooms -%}
+{%- for r in data.rooms -%}{%- if r.key == "lab" -%}{%- continue -%}{%- endif -%}
 {%- capture floor %}art/floor-{{ r.key }}.svg{% endcapture -%}{%- capture scene %}art/room-{{ r.key }}.svg{% endcapture -%}
 <a class="room" href="{{ r.key | prepend: '/' | prepend: t.root | append: '/' | relative_url }}">{% include {{ floor }} %}<div class="roomart">{% include {{ scene }} %}</div><div class="sign"><div><small>{{ r.place }}</small><b>{{ r.sign }}</b></div><span class="circle">{% include art/arrow.svg %}</span></div></a>
 {%- endfor -%}
 </div>{% include art/base.svg %}</div></div>
-{%- include posts.html -%}{%- assign live = posts | where_exp: "p", "p.preview != true" -%}
+{%- include posts.html -%}{%- assign posts = posts | where_exp: "p", "p.category != 'lab'" -%}
+{%- assign live = posts | where_exp: "p", "p.preview != true" -%}
 {%- assign soon = posts | where_exp: "p", "p.preview == true" | reverse -%}
 {%- if live.size > 0 or soon.size > 0 -%}
 <section class="wrap latest">

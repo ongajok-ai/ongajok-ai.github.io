@@ -1,10 +1,10 @@
-{%- comment -%} 같은 series를 쓰는 다른 글을 series_label과 함께 보여 준다. {%- endcomment -%}
-{%- if page.series -%}{%- assign data = site.data[page.lang] | default: site.data -%}{%- include posts.html -%}
-{%- assign mates = posts | where: "series", page.series | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.preview != true" -%}
+{%- comment -%} 같은 series를 쓰는 다른 글을 series_label과 함께 보여 준다. 다락 연구실 글은 deeper.html이 잇는다. {%- endcomment -%}
+{%- if page.series and page.categories[0] != "lab" -%}{%- assign data = site.data[page.lang] | default: site.data -%}{%- include posts.html -%}
+{%- assign mates = posts | where: "series", page.series | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.preview != true" | where_exp: "p", "p.category != 'lab'" -%}
 {%- if mates.size > 0 -%}
 <section class="series" aria-labelledby="series"><h2 id="series">{{ data.text.post.series }}</h2><ul>
 {%- for post in mates %}
-<li><a data-room="{{ post.categories[0] }}" href="{{ post.url | relative_url }}">{% include cover.html post=post named=false lazy=true %}<span><span class="tag">{{ post.series_label | escape }}</span><span class="name">{{ post.title | escape }}</span></span>{% include art/arrow.svg %}</a></li>
+{% include mate.html post=post tag=post.series_label %}
 {%- endfor %}
 </ul></section>
 {%- endif -%}

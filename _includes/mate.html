@@ -1,0 +1,1 @@
+<li><a data-room="{{ include.post.categories[0] }}" href="{{ include.post.url | relative_url }}">{% include cover.html post=include.post named=false lazy=true %}<span><span class="tag">{{ include.tag | escape }}</span><span class="name">{{ include.post.title | escape }}</span></span>{% include art/arrow.svg %}</a></li>

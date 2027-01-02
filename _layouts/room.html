@@ -3,12 +3,13 @@ layout: default
 ---
 {%- assign data = site.data[page.lang] | default: site.data -%}{%- assign t = data.text -%}
 {%- assign room = data.rooms | where: "key", page.room | first -%}
+{%- capture mast %}art/mast-{{ page.room }}.svg{% endcapture -%}
 {%- include posts.html -%}{%- assign posts = posts | where: "categories", page.room -%}
 {%- if posts.size > 0 -%}
 {%- assign live = posts | where_exp: "p", "p.preview != true" -%}
 {%- assign soon = posts | where_exp: "p", "p.preview == true" | reverse -%}
 <div class="wrap"><div class="mast"><div><h1>{{ room.heading }}</h1><p>{{ room.lead }}</p></div>
-{%- if page.room == "parents" %}{% include art/mast-parents.svg %}{% elsif page.room == "kids" %}{% include art/mast-kids.svg %}{% else %}{% include art/mast-trends.svg %}{% endif -%}
+{% include {{ mast }} %}
 </div>
 <section aria-label="{{ t.room.list }}" class="{% if page.room == 'kids' %}playbooks{% else %}stories{% endif %}">
 {% for post in live limit: 6 %}{% include card.html post=post %}{% endfor %}
@@ -21,13 +22,13 @@ layout: default
 {%- else -%}
 {%- assign goal = nil -%}{%- include posts.html -%}
 {%- for r in data.rooms -%}
-{%- if goal == nil and r.key != page.room -%}
+{%- if goal == nil and r.key != page.room and r.key != "lab" -%}
 {%- assign ready = posts | where: "categories", r.key | where_exp: "p", "p.preview != true" -%}
 {%- if ready.size > 0 -%}{%- assign goal = r -%}{%- endif -%}
 {%- endif -%}
 {%- endfor -%}
 <div class="wrap letter"><div class="headline"><h1>{{ room.heading }}</h1><p>{{ room.lead }}</p></div>
-{% if page.room == "parents" %}{% include art/mast-parents.svg %}{% elsif page.room == "kids" %}{% include art/mast-kids.svg %}{% else %}{% include art/mast-trends.svg %}{% endif %}
+{% include {{ mast }} %}
 <div class="notice"><h2>{{ room.empty }}</h2>
 {%- if goal -%}
 <p>{{ t.room.wait | replace: "%s", goal.object }}</p><a class="cta" href="{{ goal.key | prepend: '/' | prepend: t.root | append: '/' | relative_url }}">{{ t.room.wait_link | replace: "%s", goal.name }} {% include art/arrow.svg %}</a>

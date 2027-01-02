@@ -1,0 +1,32 @@
+{%- comment -%}
+쉬운 글과 다락 연구실 글을 서로 잇는다. 이름이 같으면(/trends/x/와 /lab/x/) 저절로 잇고,
+이름이 다르면 심화 글의 easy 값(예: parents/next-word-parents)으로 잇는다. 아이편에는 잇지 않는다.
+easy가 가리키는 글이 없으면 없는 주소를 그대로 내보내 script/check.rb에서 걸리게 한다.
+{%- endcomment -%}
+{%- assign here = page.categories[0] -%}
+{%- if here != "kids" -%}
+{%- assign data = site.data[page.lang] | default: site.data -%}{%- include posts.html -%}
+{%- assign missing = nil -%}{%- if here == "lab" -%}{%- assign missing = page.easy -%}{%- endif -%}
+{%- capture cards -%}
+{%- for post in posts -%}
+{%- assign there = post.categories[0] -%}{%- assign lab = nil -%}
+{%- if there == "kids" -%}{%- continue -%}
+{%- elsif here == "lab" and there != "lab" -%}{%- assign lab = page -%}{%- assign easy = post -%}
+{%- elsif here != "lab" and there == "lab" -%}{%- assign lab = post -%}{%- assign easy = page -%}{%- endif -%}
+{%- if lab -%}
+{%- assign labname = lab.url | split: "/" | last -%}{%- assign easyname = easy.url | split: "/" | last -%}
+{%- assign easykey = easyname | prepend: "/" | prepend: easy.categories[0] -%}
+{%- if easykey == missing -%}{%- assign missing = nil -%}{%- endif -%}
+{%- if labname == easyname or lab.easy == easykey -%}{%- unless post.preview -%}
+{%- assign materoom = data.rooms | where: "key", there | first %}
+{% include mate.html post=post tag=materoom.name %}
+{%- endunless -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if missing %}<li><a href="{{ missing | prepend: '/' | prepend: data.text.root | append: '/' | relative_url | escape }}">{{ missing | escape }}</a></li>{% endif -%}
+{%- endcapture -%}
+{%- if cards != "" %}
+<section class="series" aria-labelledby="deeper"><h2 id="deeper">{% if here == "lab" %}{{ data.text.post.easier }}{% else %}{{ data.text.post.deeper }}{% endif %}</h2><ul>{{ cards }}
+</ul></section>
+{%- endif -%}
+{%- endif -%}

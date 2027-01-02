@@ -1,4 +1,5 @@
 # 영어 화면의 방 이름과 문구. 자리와 순서는 _data/rooms.yml과 같다.
+# lab은 en/lab/index.html을 만들 때부터 영어 화면에 나온다.
 - key: parents
   place: Living room
   sign: Parents
@@ -23,3 +24,11 @@
   heading: Today in AI
   lead: Easy AI news, right at the front door
   empty: Our first story is on its way
+- key: lab
+  place: Attic
+  sign: The Attic Lab
+  name: The Attic Lab
+  object: The Attic Lab
+  heading: The Attic Lab
+  lead: One floor up from our easy posts, with the math, the papers, and our own tests.
+  empty: Our first deep dive is on its way
