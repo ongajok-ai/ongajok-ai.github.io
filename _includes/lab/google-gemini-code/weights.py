@@ -4,7 +4,7 @@
 # ///
 """코드만 있는 모델과 가중치까지 있는 모델을 견준다.
 
-uv run weights.py 모델폴더 글.parquet     (512토큰보다 긴 글.txt도 된다)
+uv run weights.py 모델폴더 글.parquet     (512토큰 이상인 글.txt도 된다)
 모델폴더: HuggingFaceTB/SmolLM2-135M의 파일을 받아 둔 곳
 """
 import json, math, pathlib, sys
