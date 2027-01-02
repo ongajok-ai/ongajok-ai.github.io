@@ -37,7 +37,7 @@
       far: 'In the whole photo, it’s the same person, and the difference is hard to spot.', near: ['It still looks almost the same.', 'It’s getting a little redder each time.', 'Look for red blotches and thin stripes on the cheek.'],
       one: {
         shirt: v => `Change only the clothes to ${v}.`, wall: v => `Change only the background to ${v}.`, glasses: v => `Only add ${v}.`,
-        light: v => `Make only the lighting ${v}.`, add: v => `Only add ${v}.`, remove: v => `Only remove ${v}.`
+        light: v => `Make the lighting ${v}.`, add: v => `Only add ${v}.`, remove: v => `Only remove ${v}.`
       },
       background: 'Background', restOf: 'rest of the background', keep: list => `Keep the ${join(list).toLowerCase()} the same.`,
       nothingElse: 'Don’t change anything else.', nothingUnlisted: 'Don’t change anything I didn’t list.', all: 'Make all of these changes to this photo at once.',

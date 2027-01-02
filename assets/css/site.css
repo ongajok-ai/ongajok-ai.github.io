@@ -407,7 +407,7 @@ article .series li{list-style:none;margin:0;line-height:1.4}
 body:lang(en){overflow-wrap:break-word}
 @media(max-width:1000px){.logo:lang(en){font-size:25px}.bar nav:lang(en){gap:18px}.long:lang(en){display:none}}
 @media(max-width:740px){
-.bar>div{flex-wrap:wrap;height:auto;padding:7px 0 3px;gap:0 8px}
+.bar>div{flex-wrap:wrap;height:auto;padding:7px 0 3px;gap:0 8px;reading-flow:flex-visual} /* Tab도 보이는 순서로. 모르는 브라우저는 메뉴 다음에 언어 */
 .logo:lang(en){font-size:22px}
 .bar nav{order:1;width:100%;margin:0;justify-content:space-between;gap:4px;font-size:16px}
 .bar nav a{padding:0 6px}

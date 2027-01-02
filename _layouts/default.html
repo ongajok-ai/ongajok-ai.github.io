@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf6e6">
 {% if page.noindex or page.preview %}<meta name="robots" content="noindex">
 {% endif %}{% capture seo %}{% seo %}{% endcapture %}{{ seo | replace: site.title, t.name }}
-{% if twin and twin.preview != true and page.preview != true and page.noindex != true %}<link rel="alternate" hreflang="ko" href="{{ ko | absolute_url }}">
+{% if twin and twin.preview != true and twin.noindex != true and page.preview != true and page.noindex != true %}<link rel="alternate" hreflang="ko" href="{{ ko | absolute_url }}">
 <link rel="alternate" hreflang="en" href="{{ en | absolute_url }}">
 <link rel="alternate" hreflang="x-default" href="{{ ko | absolute_url }}">
 {% endif %}{% if site.naver_site_verification and site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">

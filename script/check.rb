@@ -77,7 +77,7 @@ docs.each do |file, doc|
   next unless english
   bad["한국어 짝이 없음. _posts의 파일 이름과 category를 확인하세요"] unless twin
   bad["canonical이 자기 주소가 아님"] unless doc.at("link[rel=canonical]")&.[]("href") == host + address[name]
-  { "og:locale" => "en_US", "og:site_name" => "Whole Family AI" }.each do |key, value|
+  { "og:locale" => "en_US", "og:site_name" => "Whole Family AI", "og:url" => host + address[name] }.each do |key, value|
     bad["#{key}가 #{value}가 아님"] unless doc.at("meta[property='#{key}']")&.[]("content") == value
   end
   bad["sitemap.xml에 없음"] unless doc.at("meta[name=robots][content=noindex]") || in_sitemap.include?(host + address[name])

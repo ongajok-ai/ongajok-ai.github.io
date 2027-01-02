@@ -25,7 +25,7 @@ coins:
   step1: Text gets split into small pieces called tokens
   bits: [Will, it, rain, later, this, evening, "?"]
   alt: The question “Will it rain later this evening?” split into seven pieces
-  step2: The price for one million pieces is this different
+  step2: A million tokens can cost very different amounts
   cap: Each coin is $0.02. Prices are the average that OpenRouter users actually paid in November 2026. The way the sentence is split is an example. Every model splits text a little differently.
 
 choose:

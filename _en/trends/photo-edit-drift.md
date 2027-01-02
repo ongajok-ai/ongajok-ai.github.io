@@ -40,7 +40,7 @@ sources:
 
 {% include talk.html who="Snappy" mood="wink" right=true text="I only changed what you asked for! ...Probably?" %}
 
-Short answer: **many AI tools redraw the whole picture every time you ask for an edit.** You won’t notice it the first time. But when you edit an edited photo, tiny mistakes pile up. If the face looks off, don’t keep going from there. **Go back to the original photo and ask for all your changes at once.**
+Short answer: **many AI tools redraw the whole picture every time you ask for an edit.** One edit may look fine. But when you edit an edited photo, tiny mistakes pile up. If the face looks off, don’t keep going from there. **Go back to the original photo and ask for all your changes at once.**
 
 ## I only asked for a new shirt
 
