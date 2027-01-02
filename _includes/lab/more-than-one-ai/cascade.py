@@ -31,7 +31,7 @@ def cascade(p, small, large, cut):
 
 
 def mix(cost, small, large):
-    """같은 돈으로 아무 요청이나 비싼 모델에 바로 보낼 때의 점수"""
+    """같은 돈으로 아무 요청이나 비싼 모델에 바로 보낼 때의 점수. 비용이 LARGE를 넘으면 늘 비싼 모델의 점수"""
     share = np.clip((cost - SMALL) / (LARGE - SMALL), 0, 1)
     return small.mean() + share * (large.mean() - small.mean())
 
