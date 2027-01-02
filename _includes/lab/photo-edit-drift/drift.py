@@ -31,7 +31,7 @@ def read(im):
     return dict(mean=np.mean([c.reshape(-1, 3).mean(0) for c in cut(L)], 0), fine=np.mean([c.std() for c in cut(fine)]), lab=L)
 
 def compare(a, b):
-    """a: 처음, b: 나중. 색 차이 = 자리 평균색의 거리, 온 사진 = 화소마다 잰 거리의 평균"""
+    """a: 처음, b: 나중. 색 차이 = 자리 평균색의 거리, 사진 전체 = 화소마다 잰 거리의 평균"""
     d = b["mean"] - a["mean"]
     return [np.linalg.norm(d), *d, b["fine"] / a["fine"] if a["fine"] else float("nan"), np.linalg.norm(b["lab"] - a["lab"], axis=-1).mean()]
 
@@ -76,6 +76,6 @@ if __name__ == "__main__":
         im, rows = im0, [[0, 0, 0, 0, 0, 1, 0]]
         for k in range(1, a.times + 1):
             t = time.time(); im = trip(im); im.save(out / f"{name}-{k:02d}.png"); rows.append([k, *compare(r0, read(im))])
-            print(f"{out.name} {name:7} {k:2}  색 차이 {rows[-1][1]:5.2f}  L {rows[-1][2]:+.2f} a {rows[-1][3]:+.2f} b {rows[-1][4]:+.2f}  잔무늬 {rows[-1][5]:.2f}배  온 사진 {rows[-1][6]:.2f}  ({time.time()-t:.0f}초)", flush=True)
+            print(f"{out.name} {name:7} {k:2}  색 차이 {rows[-1][1]:5.2f}  L {rows[-1][2]:+.2f} a {rows[-1][3]:+.2f} b {rows[-1][4]:+.2f}  잔무늬 {rows[-1][5]:.2f}배  사진 전체 {rows[-1][6]:.2f}  ({time.time()-t:.0f}초)", flush=True)
         with open(out / f"{name}.csv", "w", newline="") as f:
             w = csv.writer(f); w.writerow(["k", "de", "dL", "da", "db", "fine", "all_de"]); w.writerows([[r[0], *(round(float(v), 4) for v in r[1:])] for r in rows])

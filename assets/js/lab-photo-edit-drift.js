@@ -13,7 +13,7 @@
         img.alt = k ? `${name} ${k}번 뒤의 ${zoom ? '볼과 입' : '얼굴과 카페 배경'}. 색 차이 ${d.de[k].toFixed(2)}.` : '처음 사진.'
         card.querySelector('output').textContent = d.de[k].toFixed(2)
         const [all, fine] = card.querySelectorAll('small')
-        all.textContent = `온 사진 ${d.all[k].toFixed(2)}`; fine.textContent = `잔무늬 ${d.fine[k].toFixed(2)}배`
+        all.textContent = `사진 전체 ${d.all[k].toFixed(2)}`; fine.textContent = `잔무늬 ${d.fine[k].toFixed(2)}배`
       })
       $('.lab-step strong').textContent = k ? `${k}번 뒤` : '처음 사진'
       less.disabled = k === 0; more.disabled = k === 10
