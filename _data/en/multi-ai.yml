@@ -54,7 +54,7 @@ sort:
   next: Next job
   jobs:
     - { best: light, job: Cut meeting notes down to three lines, why: "The original notes are right there, so you’d spot a mistake right away." }
-    - { best: check, job: Ask how often to give your child a medicine, why: "On health questions, two AIs can make the same mistake. Read the label and be sure to ask a pharmacist." }
+    - { best: check, job: Ask how many hours apart to give a child’s medicine, why: "On health questions, two AIs can make the same mistake. Read the label and be sure to ask a pharmacist." }
     - { best: main, job: Polish the intro for your shop together, why: "There’s no single right answer and you’ll go back and forth, so the AI you know best is easiest." }
     - { best: light, job: Sort 200 reviews into praise and complaints, why: "It’s an easy job repeated many times. Check a few and you’ll know if it sorted them well." }
     - { best: check, job: Find what to watch out for in an apartment lease, why: "Leave out names and addresses when you ask. Then check the lease itself and talk to an expert." }

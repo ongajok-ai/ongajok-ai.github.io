@@ -76,7 +76,7 @@ There are two ways to make the same three changes.
 
 {% include photo-edit/paths.html %}
 
-We tested whether that’s really true. For one photo, we made ten changes one after another, like the shirt, the wall, glasses, and a jacket. For the other, we went back to the original and described the final look all at once.
+We tested whether that’s really true. First, we made ten changes to a photo one after another, like the shirt, the wall, glasses, and a jacket. Then we went back to the original and described the final look all at once. We did that three times.
 
 {% include photo-edit/three.html %}
 

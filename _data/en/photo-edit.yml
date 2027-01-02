@@ -92,7 +92,7 @@ ask:
   rows:
     - { key: shirt, name: Clothes, eg: a blue shirt }
     - { key: wall, name: Background, eg: a white wall }
-    - { key: glasses, name: Glasses, eg: round glasses }
+    - { key: glasses, name: Glasses, eg: black glasses }
     - { key: light, name: Lighting, eg: a little brighter }
     - { key: add, name: Add, eg: one green plant }
     - { key: remove, name: Remove, eg: the cup in back }
@@ -106,7 +106,7 @@ ask:
     Make all of these changes to this photo at once.
     - Clothes: a blue shirt
     - Background: a white wall
-    - Glasses: round glasses
+    - Glasses: black glasses
     Keep the face, expression, hairstyle, pose, and lighting the same.
     Don’t change anything I didn’t list.
   copy: Copy

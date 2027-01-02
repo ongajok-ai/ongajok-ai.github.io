@@ -11,7 +11,7 @@ layout: null
 <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="ko"/>
 <updated>{{ site.time | date_to_xmlschema }}</updated>
 <author><name>{{ site.title | xml_escape }}</name></author>
-{%- assign live = site.posts | where_exp: "p", "p.preview != true" -%}
+{%- assign live = site.posts | where_exp: "p", "p.preview != true" | where_exp: "p", "p.noindex != true" -%}
 {%- for post in live limit: 20 %}
 <entry>
 <title>{{ post.title | xml_escape }}</title>

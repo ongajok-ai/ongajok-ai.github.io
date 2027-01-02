@@ -9,7 +9,7 @@ layout: null
 <url><loc>{{ r.key | prepend: '/' | append: '/' | absolute_url }}</loc></url>
 {%- endfor %}
 <url><loc>{{ '/about/' | absolute_url }}</loc></url>
-{%- assign live = site.posts | where_exp: "p", "p.preview != true" -%}
+{%- assign live = site.posts | where_exp: "p", "p.preview != true" | where_exp: "p", "p.noindex != true" -%}
 {%- for post in live %}
 <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
 {%- endfor %}
