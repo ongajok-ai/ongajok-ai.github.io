@@ -1,0 +1,9 @@
+{%- assign names = "처음,1번,2번,3번,4번,10번" | split: "," -%}{%- assign olds = "0,0,4,8,12,36" | split: "," -%}
+<figure class="pe pe-fig"><p class="pe-order">“아무것도 바꾸지 말고 그대로 다시 줘.”</p>
+<ol class="pe-rope">
+{%- for n in names -%}{%- assign o = olds[forloop.index0] | plus: 0 -%}{%- if forloop.first -%}{%- assign w = 0 -%}{%- else -%}{%- assign w = 4 -%}{%- endif -%}
+<li>{% unless forloop.first %}<span class="pe-next{% if forloop.last %} far{% endif %}">{% if forloop.last %}<i></i><i></i><i></i>{% else %}{% include art/arrow.svg %}{% endif %}</span>{% endunless %}<div class="pe-photo">{% include photo-edit/pixel.html old=o new=w %}<span>{{ n }}</span></div></li>
+{%- endfor -%}
+</ol>
+<p class="pe-key"><span><i class="new"></i>방금 생긴 실수</span><span><i class="old"></i>앞 그림에서 물려받은 실수</span></p>
+<figcaption>이해를 돕는 그림이에요. AI는 앞 그림의 실수도 ‘원래 그런 것’으로 보고 따라 그려요. 거기에 새 실수가 더해져요.</figcaption></figure>

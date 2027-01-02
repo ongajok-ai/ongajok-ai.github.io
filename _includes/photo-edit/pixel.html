@@ -1,0 +1,9 @@
+{%- comment -%} 칸으로 그린 사진. shirt, wall 은 색, glasses 는 안경, old 는 물려받은 실수 칸 수, new 는 방금 생긴 실수 칸 수(둘이 합쳐 40까지). draw 는 위에서부터 그린 만큼(%) {%- endcomment -%}
+{%- assign pts = "4.6 8.4 1.1 7.10 7.7 10.3 3.11 5.4 0.8 9.10 4.8 6.6 10.0 1.5 8.8 3.1 6.9 2.11 11.6 5.7 7.4 0.3 9.11 4.3 5.10 10.9 3.7 6.3 1.9 8.6 5.2 7.9 0.0 10.5 4.10 6.4 2.7 8.2 11.11 5.6" | split: " " -%}
+{%- assign old = include.old | default: 0 | plus: 0 -%}{%- assign all = include.new | default: 0 | plus: old -%}
+<svg class="pe-px" viewBox="0 0 12 12" aria-hidden="true" style="{% if include.shirt %}--shirt:{{ include.shirt }};{% endif %}{% if include.wall %}--wall:{{ include.wall }}{% endif %}">
+{%- if include.patch -%}<use href="#pe-shirt"/>
+{%- else -%}<use href="#pe-face"{% if include.draw %} style="clip-path:inset(0 0 {{ 100 | minus: include.draw }}% 0)"{% endif %}/>{%- endif -%}
+{%- for p in pts limit: all -%}{%- assign xy = p | split: "." -%}<rect class="{% if forloop.index0 < old %}old{% else %}new{% endif %}" x="{{ xy[0] }}" y="{{ xy[1] }}" width="1" height="1"/>{%- endfor -%}
+{%- if include.glasses -%}<path class="pe-glass" d="M3.1 4.3h2.7v2.4H3.1zM6.2 4.3h2.7v2.4H6.2zM5.8 5.1h.4"/>{%- endif -%}
+<use href="#pe-grid"/></svg>

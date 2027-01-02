@@ -1,0 +1,32 @@
+{%- capture rows -%}
+shirt|옷|파란색 셔츠
+wall|배경|하얀 벽
+glasses|안경|동그란 검은 테 안경
+light|빛|조금 더 밝게
+add|더할 것|초록 화분 하나
+remove|지울 것|뒤에 있는 컵
+{%- endcapture -%}
+{%- assign rows = rows | strip | newline_to_br | split: "<br />" -%}
+{%- assign keeps = "얼굴,표정,머리 모양,자세,옷,배경,빛,글자" | split: "," -%}
+<div class="pe pe-play pe-ask"><h3><span>골라서 만들기</span>내 사진에 쓸 부탁 문장</h3>
+<div class="pe-seg jsonly" role="radiogroup" aria-label="언제 쓸 문장인가요?"><label><input type="radio" name="pe-mode" value="one" autocomplete="off" checked><span>하나씩 고칠 때</span></label><label><input type="radio" name="pe-mode" value="all" autocomplete="off"><span>처음 사진으로 돌아갈 때</span></label></div>
+<fieldset class="pe-change jsonly"><legend><b>1</b><span class="pe-q">이번에 바꿀 것 하나</span></legend>
+{%- for r in rows -%}{%- assign c = r | strip | split: "|" -%}
+<div><label><input type="radio" name="pe-change" value="{{ c[0] }}" autocomplete="off"{% if forloop.first %} checked{% endif %}><span>{{ c[1] }}</span></label><input type="text" maxlength="40" value="{{ c[2] }}" placeholder="{{ c[2] }}" autocomplete="off" aria-label="{{ c[1] }}, 어떻게 바꿀지"></div>
+{%- endfor -%}
+</fieldset>
+<fieldset class="pe-keep jsonly"><legend><b>2</b>그대로 둘 것</legend>
+{%- for k in keeps -%}<label><input type="checkbox" value="{{ k }}" autocomplete="off"{% unless k == "글자" %} checked{% endunless %}{% if k == "옷" %} disabled{% endif %}><span>{{ k }}</span></label>{%- endfor -%}
+</fieldset>
+<div class="pe-note" data-for="one"><b>하나씩 고칠 때</b><p class="pe-paste">옷만 파란색 셔츠로 바꿔 줘.
+얼굴, 표정, 머리 모양, 자세, 배경, 빛은 그대로 둬.
+다른 곳은 바꾸지 마.</p></div>
+<div class="pe-note blue" data-for="all"><b>처음 사진으로 돌아갈 때, 한 번에 적기</b><p class="pe-paste">이 사진을 아래처럼 한 번에 바꿔 줘.
+- 옷: 파란색 셔츠
+- 배경: 하얀 벽
+- 안경: 동그란 검은 테 안경
+얼굴, 표정, 머리 모양, 자세, 빛은 그대로 둬.
+적지 않은 곳은 바꾸지 마.</p></div>
+<button type="button" class="cta jsonly">복사하기</button>
+<p class="pe-say jsonly" role="status"></p>
+<p class="pe-cap">구글과 OpenAI 안내를 바탕으로 온가족 AI가 정리한 문장이에요. 적은 내용은 어디에도 보내거나 저장하지 않아요.</p></div>
